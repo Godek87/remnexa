@@ -1,0 +1,14 @@
+*
+!brain-fabric/pyproject.toml
+!brain-fabric/src
+!brain-fabric/README.md
+!brain-data/pyproject.toml
+!brain-data/src
+!brain-data/README.md
+!brain-memory/pyproject.toml
+!brain-memory/uv.lock
+!brain-memory/README.md
+!brain-memory/src
+**/__pycache__
+!brain-memory/deploy/bootstrap.sh
+!brain-memory/deploy/loopback_forward.py

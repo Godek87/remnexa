@@ -1,0 +1,66 @@
+[
+  {
+    "name": "english",
+    "sha256": "76982e03f41f11c490b158c284191525edb670742be6d50c65dcc208830de998",
+    "language": "en",
+    "reference": "The customer approved the revised delivery plan. Please send the final report on Friday.",
+    "expected_status": "completed",
+    "speech_windows_ms": [
+      [
+        1,
+        5418
+      ]
+    ]
+  },
+  {
+    "name": "russian",
+    "sha256": "afe0d984a53c45cffe5f94a3cacde241ad7209890f1eca39a13a122f61ea273e",
+    "language": "ru",
+    "reference": "Клиент согласовал новый план доставки. Пожалуйста, отправьте итоговый отчёт в пятницу.",
+    "expected_status": "completed",
+    "speech_windows_ms": [
+      [
+        4,
+        6291
+      ]
+    ]
+  },
+  {
+    "name": "two-speakers",
+    "sha256": "a1c99dd2cda89d3b85c6ca7d601eb9390c65139fe60aa49c84f7d8bacda40e89",
+    "language": "en",
+    "reference": "The customer approved the revised delivery plan. Please send the final report on Friday. I checked the document. The warehouse team will prepare the shipment tomorrow.",
+    "expected_status": "completed",
+    "speech_windows_ms": [
+      [
+        1,
+        5418
+      ],
+      [
+        6469,
+        11042
+      ]
+    ]
+  },
+  {
+    "name": "silence",
+    "sha256": "f751fd7094be088dc785125e4a1a0222a17c2bd20469aa31728ca5e515ed5809",
+    "language": "en",
+    "reference": "",
+    "expected_status": "failed",
+    "speech_windows_ms": []
+  },
+  {
+    "name": "noisy",
+    "sha256": "3e2aa41796c4bca25744f30d80367651789af0f77e0e19e475ec7e8650e7a339",
+    "language": "en",
+    "reference": "The customer approved the revised delivery plan. Please send the final report on Friday.",
+    "expected_status": "completed",
+    "speech_windows_ms": [
+      [
+        1,
+        5418
+      ]
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "text": "Who owns Project Orion?",
+  "valid_at": "2026-10-22T00:00:00Z",
+  "known_at": "2026-10-22T00:00:00Z",
+  "semantic": false,
+  "max_items": 8,
+  "max_chars": 12000,
+  "graph_hops": 1
+}

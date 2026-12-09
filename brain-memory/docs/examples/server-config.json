@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "database_ref": "database",
+  "namespaces": {
+    "acme-project": {
+      "scope": {"tenant_id": "acme", "environment_id": "pilot"},
+      "owner": "team-operations",
+      "workspace": "project-orion"
+    },
+    "other-project": {
+      "scope": {"tenant_id": "other-customer", "environment_id": "pilot"},
+      "owner": "team-operations",
+      "workspace": "project-orion"
+    }
+  },
+  "keys": {
+    "owner": {
+      "credential_ref": "owner-hash",
+      "grants": {"acme-project": ["read", "write", "forget"]},
+      "can_export": true
+    },
+    "assistant": {
+      "credential_ref": "assistant-hash",
+      "grants": {"acme-project": ["read"]}
+    },
+    "backend": {
+      "credential_ref": "backend-hash",
+      "grants": {"acme-project": ["read", "write"]}
+    },
+    "other": {
+      "credential_ref": "other-hash",
+      "grants": {"other-project": ["read"]}
+    }
+  },
+  "requests_per_minute": 120,
+  "concurrency": 8,
+  "transport_schema": "remnexa_event_transport",
+  "local_model": null
+}

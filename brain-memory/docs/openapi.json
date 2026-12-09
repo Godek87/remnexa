@@ -1,0 +1,6204 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Remnexa Memory API",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "summary": "Live",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Live Health Live Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Ready",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ready Health Ready Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces": {
+      "get": {
+        "summary": "Namespaces",
+        "operationId": "namespaces_v1_namespaces_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Namespaces V1 Namespaces Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/sources/{source_id}": {
+      "put": {
+        "summary": "Source Put",
+        "operationId": "source_put_v1_namespaces__namespace__sources__source_id__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Source Get",
+        "operationId": "source_get_v1_namespaces__namespace__sources__source_id__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Revision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Erase",
+        "description": "Удаляет живые данные; backups остаются под политикой оператора.",
+        "operationId": "erase_v1_namespaces__namespace__sources__source_id__delete",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Erase V1 Namespaces  Namespace  Sources  Source Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/events/{source_id}": {
+      "put": {
+        "summary": "Event Put",
+        "operationId": "event_put_v1_namespaces__namespace__events__source_id__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/records": {
+      "post": {
+        "summary": "Capture",
+        "operationId": "capture_v1_namespaces__namespace__records_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/recall": {
+      "post": {
+        "summary": "Recall",
+        "operationId": "recall_v1_namespaces__namespace__recall_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryContext"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/remember": {
+      "post": {
+        "summary": "Remember",
+        "operationId": "remember_v1_namespaces__namespace__remember_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryReadout"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/records/{record_id}/forget": {
+      "post": {
+        "summary": "Forget",
+        "operationId": "forget_v1_namespaces__namespace__records__record_id__forget_post",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Forget V1 Namespaces  Namespace  Records  Record Id  Forget Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/export": {
+      "get": {
+        "summary": "Export",
+        "operationId": "export_v1_namespaces__namespace__export_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamespaceExport"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/timeline": {
+      "get": {
+        "summary": "Timeline",
+        "operationId": "timeline_v1_namespaces__namespace__timeline_get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "End"
+            }
+          },
+          {
+            "name": "known_at",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "Known At"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Timeline V1 Namespaces  Namespace  Timeline Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/journal/{source_id}": {
+      "put": {
+        "summary": "Ingest",
+        "description": "Сохраняет исходник и публикует durable задание; модель работает отдельно.",
+        "operationId": "ingest_v1_namespaces__namespace__journal__source_id__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/process": {
+      "post": {
+        "summary": "Process",
+        "description": "Обрабатывает одну запись; постоянный worker запускается через CLI.",
+        "operationId": "process_v1_namespaces__namespace__process_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Job"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Process V1 Namespaces  Namespace  Process Post"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/jobs": {
+      "get": {
+        "summary": "Jobs",
+        "description": "Показывает очередь, завершение и санитизированные ошибки.",
+        "operationId": "jobs_v1_namespaces__namespace__jobs_get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Artifact"
+                  },
+                  "title": "Response Jobs V1 Namespaces  Namespace  Jobs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/history": {
+      "get": {
+        "summary": "History",
+        "description": "Читает страницу неизменяемых оригиналов, включая прежние версии.",
+        "operationId": "history_v1_namespaces__namespace__history_get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "After Id"
+            }
+          },
+          {
+            "name": "after_revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "After Revision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SourceEntry"
+                  },
+                  "title": "Response History V1 Namespaces  Namespace  History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/search": {
+      "post": {
+        "summary": "Search",
+        "description": "Возвращает исторические фрагменты с источниками и конфликтами.",
+        "operationId": "search_v1_namespaces__namespace__search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JournalQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalReadout"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/methods": {
+      "post": {
+        "summary": "Propose",
+        "description": "Сохраняет кандидата; успешный исход ещё не подразумевается.",
+        "operationId": "propose_v1_namespaces__namespace__methods_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Method"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Method"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/outcomes": {
+      "post": {
+        "summary": "Outcome",
+        "description": "Принимает явную обратную связь с точной цитатой результата.",
+        "operationId": "outcome_v1_namespaces__namespace__outcomes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Outcome"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Outcome"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/methods/select": {
+      "post": {
+        "summary": "Choose",
+        "description": "Проверяет применимость и отрицательный опыт в заданных условиях.",
+        "operationId": "choose_v1_namespaces__namespace__methods_select_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Conditions"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MethodChoice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/resolutions": {
+      "post": {
+        "summary": "Resolve",
+        "description": "Сохраняет выбор оператора с основанием и серверным временем.",
+        "operationId": "resolve_v1_namespaces__namespace__resolutions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolution"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resolution"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/activity/batch": {
+      "post": {
+        "summary": "Ingest",
+        "operationId": "ingest_v1_namespaces__namespace__activity_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivityBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ActivityReceipt"
+                  },
+                  "type": "array",
+                  "title": "Response Ingest V1 Namespaces  Namespace  Activity Batch Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/activity/identities": {
+      "put": {
+        "summary": "Identity",
+        "operationId": "identity_v1_namespaces__namespace__activity_identities_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentityLink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityLink"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/activity/timeline": {
+      "post": {
+        "summary": "Timeline",
+        "operationId": "timeline_v1_namespaces__namespace__activity_timeline_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivityQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/activity/coverage/{producer}/{stream}": {
+      "get": {
+        "summary": "Coverage",
+        "operationId": "coverage_v1_namespaces__namespace__activity_coverage__producer___stream__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "producer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:@-]{1,128}$",
+              "title": "Producer"
+            }
+          },
+          {
+            "name": "stream",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:@-]{1,128}$",
+              "title": "Stream"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityCoverage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/activity/originals/{identifier}": {
+      "get": {
+        "summary": "Original",
+        "operationId": "original_v1_namespaces__namespace__activity_originals__identifier__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:@-]{1,128}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityOriginal"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Erase",
+        "operationId": "erase_v1_namespaces__namespace__activity_originals__identifier__delete",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:@-]{1,128}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Erase V1 Namespaces  Namespace  Activity Originals  Identifier  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/activity/evidence/verify": {
+      "post": {
+        "summary": "Verify",
+        "operationId": "verify_v1_namespaces__namespace__activity_evidence_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceRef"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Verify V1 Namespaces  Namespace  Activity Evidence Verify Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/content/assets/{identifier}": {
+      "put": {
+        "summary": "Begin",
+        "operationId": "begin_v1_namespaces__namespace__content_assets__identifier__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Status",
+        "operationId": "status_v1_namespaces__namespace__content_assets__identifier__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/assets/{identifier}/chunks/{index}": {
+      "put": {
+        "summary": "Upload",
+        "operationId": "upload_v1_namespaces__namespace__content_assets__identifier__chunks__index__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 4095,
+              "minimum": 0,
+              "title": "Index"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChunkInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Upload V1 Namespaces  Namespace  Content Assets  Identifier  Chunks  Index  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Download",
+        "operationId": "download_v1_namespaces__namespace__content_assets__identifier__chunks__index__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 4095,
+              "minimum": 0,
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChunkInput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/assets/{identifier}/finalize": {
+      "post": {
+        "summary": "Finalize",
+        "operationId": "finalize_v1_namespaces__namespace__content_assets__identifier__finalize_post",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/assets/{identifier}/parts": {
+      "get": {
+        "summary": "Parts",
+        "operationId": "parts_v1_namespaces__namespace__content_assets__identifier__parts_get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": -1,
+              "default": -1,
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TextPart"
+                  },
+                  "title": "Response Parts V1 Namespaces  Namespace  Content Assets  Identifier  Parts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/claims/search": {
+      "post": {
+        "summary": "Search Claims",
+        "operationId": "search_claims_v1_namespaces__namespace__content_claims_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/content/messages/{identifier}": {
+      "put": {
+        "summary": "Message",
+        "operationId": "message_v1_namespaces__namespace__content_messages__identifier__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/MessageOriginal"
+                      },
+                      {
+                        "$ref": "#/components/schemas/EvidenceRef"
+                      }
+                    ]
+                  },
+                  "title": "Response Message V1 Namespaces  Namespace  Content Messages  Identifier  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/messages/{identifier}/revisions/{revision}": {
+      "get": {
+        "summary": "Read Message",
+        "operationId": "read_message_v1_namespaces__namespace__content_messages__identifier__revisions__revision__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Revision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/MessageOriginal"
+                      },
+                      {
+                        "$ref": "#/components/schemas/EvidenceRef"
+                      }
+                    ]
+                  },
+                  "title": "Response Read Message V1 Namespaces  Namespace  Content Messages  Identifier  Revisions  Revision  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/{kind}/{identifier}": {
+      "delete": {
+        "summary": "Erase",
+        "operationId": "erase_v1_namespaces__namespace__content__kind___identifier__delete",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "asset",
+                "message"
+              ],
+              "type": "string",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Erase V1 Namespaces  Namespace  Content  Kind   Identifier  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/content/evidence/verify": {
+      "post": {
+        "summary": "Verify",
+        "operationId": "verify_v1_namespaces__namespace__content_evidence_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceRef"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Verify V1 Namespaces  Namespace  Content Evidence Verify Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/content/quotes/verify": {
+      "post": {
+        "summary": "Quote",
+        "operationId": "quote_v1_namespaces__namespace__content_quotes_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContentQuote"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Quote V1 Namespaces  Namespace  Content Quotes Verify Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/content/publish": {
+      "post": {
+        "summary": "Publish",
+        "operationId": "publish_v1_namespaces__namespace__content_publish_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "type": "object",
+                  "title": "Response Publish V1 Namespaces  Namespace  Content Publish Post"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/consolidation/decisions": {
+      "get": {
+        "summary": "Decisions",
+        "description": "Append-only log page: record, decision, reason, versions, time.",
+        "operationId": "decisions_v1_namespaces__namespace__consolidation_decisions_get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "After"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoggedDecision"
+                  },
+                  "title": "Response Decisions V1 Namespaces  Namespace  Consolidation Decisions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/requests/{identifier}": {
+      "put": {
+        "summary": "Request",
+        "operationId": "request_v1_namespaces__namespace__speech_requests__identifier__put",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeechRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Job",
+        "operationId": "job_v1_namespaces__namespace__speech_requests__identifier__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/requests/{identifier}/retry": {
+      "post": {
+        "summary": "Retry",
+        "operationId": "retry_v1_namespaces__namespace__speech_requests__identifier__retry_post",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechJob"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/process-one": {
+      "post": {
+        "summary": "Process",
+        "operationId": "process_v1_namespaces__namespace__speech_process_one_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SpeechJob"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Process V1 Namespaces  Namespace  Speech Process One Post"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/transcripts/{identifier}/revisions/{revision}": {
+      "get": {
+        "summary": "Read",
+        "operationId": "read_v1_namespaces__namespace__speech_transcripts__identifier__revisions__revision__get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Revision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transcript"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/transcripts/{identifier}/corrections": {
+      "post": {
+        "summary": "Correct",
+        "operationId": "correct_v1_namespaces__namespace__speech_transcripts__identifier__corrections_post",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,96}$",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranscriptEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Transcript"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/search": {
+      "get": {
+        "summary": "Search",
+        "operationId": "search_v1_namespaces__namespace__speech_search_get",
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 128,
+              "title": "Query"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{0,96}$",
+              "default": "",
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TranscriptHit"
+                  },
+                  "title": "Response Search V1 Namespaces  Namespace  Speech Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/namespaces/{namespace}/speech/evidence/verify": {
+      "post": {
+        "summary": "Verify",
+        "operationId": "verify_v1_namespaces__namespace__speech_evidence_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceRef"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Verify V1 Namespaces  Namespace  Speech Evidence Verify Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MemoryAPIKey": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActivityBatch": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityInput"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Events"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "ActivityBatch",
+        "description": "Весь batch валидируется до записи первого события."
+      },
+      "ActivityCoverage": {
+        "properties": {
+          "producer": {
+            "$ref": "#/components/schemas/StreamId"
+          },
+          "stream_id": {
+            "$ref": "#/components/schemas/StreamId"
+          },
+          "first_expected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Expected"
+          },
+          "highest_received": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highest Received"
+          },
+          "receipts": {
+            "type": "integer",
+            "title": "Receipts"
+          },
+          "erased": {
+            "type": "integer",
+            "title": "Erased"
+          },
+          "projected": {
+            "type": "integer",
+            "title": "Projected"
+          },
+          "unpublished": {
+            "type": "integer",
+            "title": "Unpublished"
+          },
+          "gaps": {
+            "items": {
+              "$ref": "#/components/schemas/SequenceGap"
+            },
+            "type": "array",
+            "title": "Gaps"
+          },
+          "gaps_truncated": {
+            "type": "boolean",
+            "title": "Gaps Truncated"
+          },
+          "external_coverage": {
+            "type": "string",
+            "const": "unknown",
+            "title": "External Coverage",
+            "default": "unknown"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "producer",
+          "stream_id",
+          "first_expected",
+          "highest_received",
+          "receipts",
+          "erased",
+          "projected",
+          "unpublished",
+          "gaps",
+          "gaps_truncated"
+        ],
+        "title": "ActivityCoverage",
+        "description": "Покрытие принятого stream; не подтверждает полноту внешних действий."
+      },
+      "ActivityData": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512,
+                "pattern": "^/[^?#]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After"
+          },
+          "exit_code": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 255.0,
+                "minimum": -255.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exit Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ActivityData",
+        "description": "Ограниченные поля действий; файлы и большие оригиналы имеют иной канал."
+      },
+      "ActivityEntry": {
+        "properties": {
+          "identifier": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Ordinal"
+          },
+          "producer": {
+            "$ref": "#/components/schemas/StreamId"
+          },
+          "policy_version": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "authority": {
+            "type": "string",
+            "enum": [
+              "browser_observation",
+              "backend_report",
+              "cli_report",
+              "desktop_observation"
+            ],
+            "title": "Authority"
+          },
+          "person_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "identity_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identity Version"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ActivityInput"
+          },
+          "context": {
+            "$ref": "#/components/schemas/BrainContext"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "ordinal",
+          "producer",
+          "policy_version",
+          "authority",
+          "payload",
+          "context",
+          "observed_at"
+        ],
+        "title": "ActivityEntry",
+        "description": "Сохранённый оригинал, его атрибуция и знание на момент приёма."
+      },
+      "ActivityId": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_.:@/-]{1,128}$"
+      },
+      "ActivityInput": {
+        "properties": {
+          "event_id": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/ActivityType"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stream_id": {
+            "$ref": "#/components/schemas/StreamId"
+          },
+          "sequence": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Sequence"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "correlation_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectRef"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Objects"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ActivityData"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "event_type",
+          "occurred_at",
+          "stream_id",
+          "sequence",
+          "objects"
+        ],
+        "title": "ActivityInput",
+        "description": "Отправленная producer запись; ни person, ни tenant клиент не назначает."
+      },
+      "ActivityOriginal": {
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/ActivityEntry"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "entry",
+          "evidence"
+        ],
+        "title": "ActivityOriginal",
+        "description": "Оригинал и готовая ссылка для независимой проверки через HTTP."
+      },
+      "ActivityPage": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityEntry"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "watermark": {
+            "type": "integer",
+            "title": "Watermark"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "external_coverage": {
+            "type": "string",
+            "const": "unknown",
+            "title": "External Coverage",
+            "default": "unknown"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "entries",
+          "watermark"
+        ],
+        "title": "ActivityPage",
+        "description": "Ограниченная страница стабильного прохода по принятым оригиналам."
+      },
+      "ActivityQuery": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "known_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Known At"
+          },
+          "person_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "object": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 50
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "known_at"
+        ],
+        "title": "ActivityQuery",
+        "description": "Временной запрос с закреплёнными параметрами и непрозрачным cursor."
+      },
+      "ActivityReceipt": {
+        "properties": {
+          "event_id": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "duplicate",
+              "rejected",
+              "retryable"
+            ],
+            "title": "Status"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ordinal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordinal"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "title": "ActivityReceipt",
+        "description": "Квитанция приёма; accepted не означает обработанную проекцию."
+      },
+      "ActivityType": {
+        "type": "string",
+        "enum": [
+          "ui.page_viewed",
+          "ui.element_activated",
+          "ui.form_submitted",
+          "ui.field_changed",
+          "business.record_updated",
+          "business.operation_failed",
+          "task.completed",
+          "task.reopened",
+          "quality.check_recorded",
+          "cli.command_finished",
+          "desktop.application_observed"
+        ]
+      },
+      "Artifact": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Fact"
+          },
+          {
+            "$ref": "#/components/schemas/Job"
+          },
+          {
+            "$ref": "#/components/schemas/Method"
+          },
+          {
+            "$ref": "#/components/schemas/Outcome"
+          },
+          {
+            "$ref": "#/components/schemas/Resolution"
+          },
+          {
+            "$ref": "#/components/schemas/Erasure"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "erasure": "#/components/schemas/Erasure",
+            "fact": "#/components/schemas/Fact",
+            "job": "#/components/schemas/Job",
+            "method": "#/components/schemas/Method",
+            "outcome": "#/components/schemas/Outcome",
+            "resolution": "#/components/schemas/Resolution"
+          }
+        }
+      },
+      "AssetInput": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "size": {
+            "type": "integer",
+            "maximum": 268435456.0,
+            "minimum": 1.0,
+            "title": "Size"
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectRef"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Objects"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Captured At"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z-]{2,35}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "media_type",
+          "size",
+          "sha256",
+          "objects",
+          "captured_at"
+        ],
+        "title": "AssetInput",
+        "description": "Immutable upload manifest; original size includes every UTF-8 byte."
+      },
+      "AssetStatus": {
+        "properties": {
+          "identifier": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/AssetInput"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "uploading",
+              "ready"
+            ],
+            "title": "State"
+          },
+          "received": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 4096,
+            "title": "Received"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "processing": {
+            "type": "string",
+            "enum": [
+              "waiting_for_original",
+              "text_manifest_ready",
+              "unavailable"
+            ],
+            "title": "Processing"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "manifest",
+          "state",
+          "received",
+          "recorded_at",
+          "processing"
+        ],
+        "title": "AssetStatus",
+        "description": "Original receipt and processing status are intentionally separate."
+      },
+      "AudioMetadata": {
+        "properties": {
+          "duration_ms": {
+            "type": "integer",
+            "maximum": 600000.0,
+            "minimum": 1.0,
+            "title": "Duration Ms"
+          },
+          "source_codec": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_]{1,64}$",
+            "title": "Source Codec"
+          },
+          "source_sample_rate": {
+            "type": "integer",
+            "maximum": 384000.0,
+            "minimum": 8000.0,
+            "title": "Source Sample Rate"
+          },
+          "source_channels": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Source Channels"
+          },
+          "inference_sample_rate": {
+            "type": "integer",
+            "const": 16000,
+            "title": "Inference Sample Rate",
+            "default": 16000
+          },
+          "inference_channels": {
+            "type": "integer",
+            "const": 1,
+            "title": "Inference Channels",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "duration_ms",
+          "source_codec",
+          "source_sample_rate",
+          "source_channels"
+        ],
+        "title": "AudioMetadata",
+        "description": "Probe metadata and duration measured from decoded PCM frames."
+      },
+      "AudioType": {
+        "type": "string",
+        "enum": [
+          "audio/wav",
+          "audio/mpeg",
+          "audio/webm"
+        ]
+      },
+      "BrainContext": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Tenant Id"
+          },
+          "organization_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Id"
+          },
+          "domain_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          },
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Operation Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "trace_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Trace Id"
+          },
+          "causation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Causation Id"
+          },
+          "correlation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlation Id"
+          },
+          "enterprise_epoch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enterprise Epoch"
+          },
+          "event_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Time"
+          },
+          "knowledge_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge Time"
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Actor"
+          },
+          "permissions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Permissions",
+            "default": []
+          },
+          "policy_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Context"
+          },
+          "memory_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memory Context"
+          },
+          "world_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "World Context"
+          },
+          "model_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Context"
+          },
+          "architecture_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Version"
+          },
+          "data_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Version"
+          },
+          "storage_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id",
+          "operation_id",
+          "trace_id",
+          "actor"
+        ],
+        "title": "BrainContext",
+        "description": "Сквозной контекст запроса/события/команды.\n\nИнварианты:\n    * ``tenant_id`` непуст — контекст без арендатора невалиден;\n    * ``trace_id`` — 32 hex-символа, совместим с W3C traceparent;\n    * контекст иммутабелен — наследование через ``derive_context``."
+      },
+      "BrainProvenance": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Source"
+          },
+          "producer": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Producer"
+          },
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Inputs",
+            "default": []
+          },
+          "versions": {
+            "$ref": "#/components/schemas/ProvenanceVersions",
+            "default": {}
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "degraded_capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Degraded Capabilities",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "producer",
+          "created_at"
+        ],
+        "title": "BrainProvenance",
+        "description": "Происхождение артефакта: откуда, кем, из чего и при каких версиях.\n\nИнварианты:\n    * ``source`` и ``producer`` непусты;\n    * ``inputs`` перечисляет идентификаторы входных артефактов — по ним\n      происхождение разрешимо к источнику;\n    * ``degraded_capabilities`` перечисляет capability, работавшие не в\n      основном режиме (CH-006): результат из деградированного режима виден\n      из провенанса, а не из побочных каналов; пусто — нормальный режим."
+      },
+      "ChunkInput": {
+        "properties": {
+          "data_base64": {
+            "type": "string",
+            "maxLength": 87384,
+            "minLength": 4,
+            "title": "Data Base64"
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Digest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data_base64",
+          "sha256"
+        ],
+        "title": "ChunkInput",
+        "description": "A bounded chunk with explicit byte checksum; no implicit base64 coercion."
+      },
+      "Citation": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "document_version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Document Version"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Spans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_id",
+          "document_version",
+          "spans"
+        ],
+        "title": "Citation",
+        "description": "Where the claim's evidence sits in one exact original version."
+      },
+      "Claim": {
+        "properties": {
+          "subject": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Subject"
+          },
+          "predicate": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Predicate"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Value"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "subject",
+          "predicate",
+          "value",
+          "quote"
+        ],
+        "title": "Claim",
+        "description": "Кандидат модели: цитата проверяема, истинность утверждения не гарантирована."
+      },
+      "ClaimAnswer": {
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/ClaimOutcome"
+          },
+          "hits": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimHit"
+            },
+            "type": "array",
+            "title": "Hits",
+            "default": []
+          },
+          "channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Channels"
+          },
+          "nominated": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Nominated"
+          },
+          "dropped_by_hydration": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Dropped By Hydration"
+          },
+          "dropped_by_threshold": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Dropped By Threshold",
+            "default": 0
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "outcome",
+          "channels",
+          "nominated",
+          "dropped_by_hydration"
+        ],
+        "title": "ClaimAnswer",
+        "description": "Ranked hits plus an honest account of what was not returned.\n\n``outcome`` for an empty result: ``unknown_entity`` when none of the named\ndocuments exist, ``boundary`` when nothing extracted is in scope yet or\nnominations went stale, ``known_empty`` when claims exist but none match,\n``below_threshold`` when confirmed candidates existed but all scored under\n``ClaimQuery.min_score`` (counted in ``dropped_by_threshold``)."
+      },
+      "ClaimHit": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Ordinal"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "citation": {
+            "$ref": "#/components/schemas/Citation"
+          },
+          "attributed": {
+            "type": "boolean",
+            "title": "Attributed"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IsoDate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IsoDate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "signals": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Signals"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_id",
+          "ordinal",
+          "text",
+          "citation",
+          "attributed",
+          "score",
+          "signals"
+        ],
+        "title": "ClaimHit",
+        "description": "Confirmed claim with its fused score and the rank it got per channel."
+      },
+      "ClaimOutcome": {
+        "type": "string",
+        "enum": [
+          "found",
+          "known_empty",
+          "unknown_entity",
+          "boundary",
+          "below_threshold"
+        ]
+      },
+      "ClaimQuery": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "documents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Documents",
+            "default": []
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 10
+          },
+          "max_chars": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 200.0,
+            "title": "Max Chars",
+            "default": 8000
+          },
+          "min_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Score"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ClaimQuery",
+        "description": "Free text, optionally limited to named documents, with output budgets."
+      },
+      "Conditions": {
+        "properties": {
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Conditions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conditions"
+        ],
+        "title": "Conditions",
+        "description": "Условия новой задачи, сопоставляемые с проверенным опытом."
+      },
+      "ContentId": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,96}$"
+      },
+      "ContentQuote": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "End"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Quote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "start",
+          "end",
+          "quote"
+        ],
+        "title": "ContentQuote",
+        "description": "Exact interval citations collapse overlap onto the parent original."
+      },
+      "Decision": {
+        "type": "string",
+        "enum": [
+          "promote",
+          "merge",
+          "keep",
+          "expire",
+          "conflict"
+        ]
+      },
+      "Digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "Erasure": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "erasure",
+            "title": "Kind",
+            "default": "erasure"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "source_id",
+          "at"
+        ],
+        "title": "Erasure",
+        "description": "Минимальная квитанция удаления: без текста, защищает от старого replay."
+      },
+      "EvidenceEdge": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "relation": {
+            "type": "string",
+            "title": "Relation",
+            "default": "supported_by"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "target_id"
+        ],
+        "title": "EvidenceEdge",
+        "description": "Явная связь из записи, не предполагаемая причинность."
+      },
+      "EvidenceKind": {
+        "type": "string",
+        "enum": [
+          "observed",
+          "reported",
+          "inferred",
+          "simulated"
+        ]
+      },
+      "EvidenceRef": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "ref": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Ref"
+          },
+          "revision": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Revision"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "ref",
+          "revision",
+          "sha256"
+        ],
+        "title": "EvidenceRef",
+        "description": "Точный исходный артефакт; его свежесть проверяется владельцем источника."
+      },
+      "Fact": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "fact",
+            "title": "Kind",
+            "default": "fact"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "claim": {
+            "$ref": "#/components/schemas/Claim"
+          },
+          "event_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Event At"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "projected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Projected At"
+          },
+          "extractor": {
+            "type": "string",
+            "title": "Extractor"
+          },
+          "epistemic": {
+            "type": "string",
+            "const": "reported_candidate",
+            "title": "Epistemic",
+            "default": "reported_candidate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "source",
+          "claim",
+          "event_at",
+          "observed_at",
+          "projected_at",
+          "extractor"
+        ],
+        "title": "Fact",
+        "description": "Проекция утверждения с точным оригиналом, временем и версией экстрактора."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IdentityLink": {
+        "properties": {
+          "producer": {
+            "$ref": "#/components/schemas/StreamId"
+          },
+          "account_id": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "person_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "basis": {
+            "type": "string",
+            "const": "operator_directory",
+            "title": "Basis",
+            "default": "operator_directory"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "producer",
+          "account_id",
+          "version",
+          "person_id",
+          "valid_from"
+        ],
+        "title": "IdentityLink",
+        "description": "Версия операторского соответствия учётной записи человеку."
+      },
+      "IsoDate": {
+        "type": "string",
+        "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+      },
+      "Job": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "job",
+            "title": "Kind",
+            "default": "job"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "State"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts",
+            "default": 0
+          },
+          "lease_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease Token"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fact Ids",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "source",
+          "state",
+          "updated_at"
+        ],
+        "title": "Job",
+        "description": "Видимое состояние обработки; очередь и lease принадлежат Fabric."
+      },
+      "JournalQuery": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "valid_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Valid At"
+          },
+          "known_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Known At"
+          },
+          "max_items": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Max Items",
+            "default": 12
+          },
+          "max_chars": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 100.0,
+            "title": "Max Chars",
+            "default": 12000
+          },
+          "semantic": {
+            "type": "boolean",
+            "title": "Semantic",
+            "default": false
+          },
+          "graph_hops": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Graph Hops",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "valid_at",
+          "known_at"
+        ],
+        "title": "JournalQuery",
+        "description": "Явные два времени, ограниченный контекст и необязательный semantic adapter."
+      },
+      "JournalReadout": {
+        "properties": {
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Channels"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          },
+          "degraded": {
+            "type": "boolean",
+            "title": "Degraded",
+            "default": false
+          },
+          "insufficient_evidence": {
+            "type": "boolean",
+            "title": "Insufficient Evidence",
+            "default": false
+          },
+          "candidate_limit": {
+            "type": "integer",
+            "title": "Candidate Limit",
+            "default": 500
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "facts",
+          "conflicts",
+          "channels"
+        ],
+        "title": "JournalReadout",
+        "description": "Доказательный контекст; фрагменты, конфликты и неполнота видны вызывающему."
+      },
+      "LoggedDecision": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "title": "Record Id"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version",
+            "default": "bm-consolidate-1:exact-repeat-expiry-topic-conflict"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "record_id",
+          "revision",
+          "decision",
+          "reason",
+          "seq"
+        ],
+        "title": "LoggedDecision",
+        "description": "A decision as stored, with its position in the log."
+      },
+      "MediaType": {
+        "type": "string",
+        "enum": [
+          "text/plain",
+          "text/markdown",
+          "text/csv",
+          "application/json",
+          "application/octet-stream",
+          "application/pdf",
+          "image/png",
+          "image/jpeg",
+          "audio/wav",
+          "audio/mpeg",
+          "audio/webm",
+          "video/mp4"
+        ]
+      },
+      "MemoryContext": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryRecord"
+            },
+            "type": "array",
+            "title": "Entries",
+            "default": []
+          },
+          "conflict_topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conflict Topics",
+            "default": []
+          },
+          "withheld": {
+            "type": "integer",
+            "title": "Withheld",
+            "default": 0
+          },
+          "unverified": {
+            "type": "integer",
+            "title": "Unverified",
+            "default": 0
+          },
+          "expired": {
+            "type": "integer",
+            "title": "Expired",
+            "default": 0
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation"
+          },
+          "search_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Provider"
+          },
+          "search_index_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Index Version"
+          },
+          "degraded": {
+            "type": "boolean",
+            "title": "Degraded",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generation"
+        ],
+        "title": "MemoryContext",
+        "description": "Проверенный контекст; недоступный текст никогда не попадает в entries."
+      },
+      "MemoryDraft": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Topic"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/MemoryKind",
+            "default": "fact"
+          },
+          "evidence_kind": {
+            "$ref": "#/components/schemas/EvidenceKind",
+            "default": "reported"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Content"
+          },
+          "details": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Details",
+            "default": ""
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Sources"
+          },
+          "supporting_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Supporting Ids",
+            "default": []
+          },
+          "supersedes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Supersedes",
+            "default": []
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Valid From"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until"
+          },
+          "applicability": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Applicability",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "topic",
+          "content",
+          "sources",
+          "valid_from"
+        ],
+        "title": "MemoryDraft",
+        "description": "Подготовленная запись; не исполняет содержащиеся в тексте инструкции."
+      },
+      "MemoryKind": {
+        "type": "string",
+        "enum": [
+          "raw",
+          "profile",
+          "fact",
+          "episode",
+          "summary",
+          "experience",
+          "intention",
+          "decision",
+          "outcome",
+          "failure",
+          "procedure",
+          "architecture"
+        ]
+      },
+      "MemoryNamespace": {
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/TenantScope"
+          },
+          "owner": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Owner"
+          },
+          "workspace": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Workspace"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scope",
+          "owner",
+          "workspace"
+        ],
+        "title": "MemoryNamespace",
+        "description": "Область памяти; owner не подменяет tenant, domain или workspace."
+      },
+      "MemoryQuery": {
+        "properties": {
+          "valid_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Valid At"
+          },
+          "known_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Known At"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryKind"
+            },
+            "type": "array",
+            "title": "Kinds",
+            "default": [
+              "profile",
+              "fact",
+              "episode",
+              "experience",
+              "intention"
+            ]
+          },
+          "include_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Include Sources",
+            "default": []
+          },
+          "exclude_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Exclude Sources",
+            "default": []
+          },
+          "max_chars": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Max Chars",
+            "default": 8000
+          },
+          "max_items": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Items",
+            "default": 20
+          },
+          "support_budget": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Support Budget",
+            "default": 128
+          },
+          "evidence_budget": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Evidence Budget",
+            "default": 128
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "valid_at",
+          "known_at"
+        ],
+        "title": "MemoryQuery",
+        "description": "Временной срез и явные фильтры; бюджет измеряется символами."
+      },
+      "MemoryQuestion": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "query": {
+            "$ref": "#/components/schemas/MemoryQuery"
+          },
+          "graph_hops": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Graph Hops",
+            "default": 2
+          },
+          "max_nodes": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Nodes",
+            "default": 30
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "query"
+        ],
+        "title": "MemoryQuestion",
+        "description": "Поиск по задаче и явному временному срезу; не команда на действие."
+      },
+      "MemoryReadout": {
+        "properties": {
+          "reader_version": {
+            "type": "string",
+            "title": "Reader Version",
+            "default": "hy-bm25-rrf-evidence-v1"
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryRecord"
+            },
+            "type": "array",
+            "title": "Entries",
+            "default": []
+          },
+          "supporting_entries": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryRecord"
+            },
+            "type": "array",
+            "title": "Supporting Entries",
+            "default": []
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceEdge"
+            },
+            "type": "array",
+            "title": "Edges",
+            "default": []
+          },
+          "opened_sources": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "type": "array",
+            "title": "Opened Sources",
+            "default": []
+          },
+          "conflict_topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conflict Topics",
+            "default": []
+          },
+          "channels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Channels",
+            "default": [
+              "keyword"
+            ]
+          },
+          "index_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Index Version"
+          },
+          "degraded": {
+            "type": "boolean",
+            "title": "Degraded",
+            "default": false
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          },
+          "unverified": {
+            "type": "integer",
+            "title": "Unverified",
+            "default": 0
+          },
+          "withheld": {
+            "type": "integer",
+            "title": "Withheld",
+            "default": 0
+          },
+          "insufficient_evidence": {
+            "type": "boolean",
+            "title": "Insufficient Evidence",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generation"
+        ],
+        "title": "MemoryReadout",
+        "description": "Контекст с происхождением и честным состоянием неполноты."
+      },
+      "MemoryReceipt": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "append",
+              "forget"
+            ],
+            "title": "Action"
+          },
+          "record_id": {
+            "type": "string",
+            "title": "Record Id"
+          },
+          "context": {
+            "$ref": "#/components/schemas/BrainContext"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "record_id",
+          "context",
+          "at"
+        ],
+        "title": "MemoryReceipt",
+        "description": "Атомарная квитанция мутации без дублирования исходного текста."
+      },
+      "MemoryRecord": {
+        "properties": {
+          "draft": {
+            "$ref": "#/components/schemas/MemoryDraft"
+          },
+          "context": {
+            "$ref": "#/components/schemas/BrainContext"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/BrainProvenance"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "draft",
+          "context",
+          "provenance",
+          "recorded_at"
+        ],
+        "title": "MemoryRecord",
+        "description": "Опубликованная запись с унаследованным контекстом."
+      },
+      "MemoryState": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schema Version",
+            "default": 1
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/MemoryNamespace"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Generation",
+            "default": 0
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryRecord"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Records",
+            "default": []
+          },
+          "forgotten": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Forgotten",
+            "default": []
+          },
+          "receipts": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryReceipt"
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "title": "Receipts",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "namespace"
+        ],
+        "title": "MemoryState",
+        "description": "Атомарный ограниченный снимок namespace, схема v1."
+      },
+      "MessageInput": {
+        "properties": {
+          "conversation_id": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "thread_id": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "revision": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Revision"
+          },
+          "actor_kind": {
+            "type": "string",
+            "enum": [
+              "human",
+              "agent",
+              "system",
+              "tool"
+            ],
+            "title": "Actor Kind"
+          },
+          "author": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "participants": {
+            "items": {
+              "$ref": "#/components/schemas/ContentId"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Participants"
+          },
+          "recipients": {
+            "items": {
+              "$ref": "#/components/schemas/ContentId"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Recipients",
+            "default": []
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sent At"
+          },
+          "edited_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited At"
+          },
+          "reply_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContentId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "text_asset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Attachments",
+            "default": []
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectRef"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Objects"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conversation_id",
+          "thread_id",
+          "revision",
+          "actor_kind",
+          "author",
+          "participants",
+          "sent_at",
+          "objects"
+        ],
+        "title": "MessageInput",
+        "description": "Source-reported conversation data; author is not an authenticated person."
+      },
+      "MessageOriginal": {
+        "properties": {
+          "identifier": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "producer": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/MessageInput"
+          },
+          "identity_basis": {
+            "type": "string",
+            "const": "source_reported",
+            "title": "Identity Basis",
+            "default": "source_reported"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "producer",
+          "actor",
+          "recorded_at",
+          "payload"
+        ],
+        "title": "MessageOriginal",
+        "description": "Immutable original revision with server actor and recording time."
+      },
+      "Method": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "method",
+            "title": "Kind",
+            "default": "method"
+          },
+          "identifier": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+            "title": "Identifier"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "task": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Task"
+          },
+          "plan": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Plan"
+          },
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Conditions"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "source",
+          "task",
+          "plan",
+          "conditions"
+        ],
+        "title": "Method",
+        "description": "Версионированный кандидат метода; доверие выводится из исходов, не флага."
+      },
+      "MethodChoice": {
+        "properties": {
+          "eligible": {
+            "items": {
+              "$ref": "#/components/schemas/Method"
+            },
+            "type": "array",
+            "title": "Eligible"
+          },
+          "blocked_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blocked Ids"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Outcome"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "incomplete": {
+            "type": "boolean",
+            "title": "Incomplete",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "eligible",
+          "blocked_ids",
+          "evidence"
+        ],
+        "title": "MethodChoice",
+        "description": "Методы с подтверждённым исходом и отдельно запрещённые неудачные версии."
+      },
+      "Milliseconds": {
+        "type": "integer",
+        "maximum": 600000.0,
+        "minimum": 0.0
+      },
+      "ModelUsage": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "model_digest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Digest"
+          },
+          "input_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Input Tokens",
+            "default": 0
+          },
+          "output_tokens": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Output Tokens",
+            "default": 0
+          },
+          "elapsed_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Elapsed Ms",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "title": "ModelUsage",
+        "description": "Измеренные токены и время; локальная энергия не объявляется бесплатной."
+      },
+      "NamespaceExport": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "title": "Format",
+            "default": "remnexa-export-v1"
+          },
+          "exported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Exported At"
+          },
+          "memory": {
+            "$ref": "#/components/schemas/MemoryState"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceEntry"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "artifacts": {
+            "items": {
+              "$ref": "#/components/schemas/Artifact"
+            },
+            "type": "array",
+            "title": "Artifacts",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exported_at",
+          "memory",
+          "sources"
+        ],
+        "title": "NamespaceExport",
+        "description": "Полный архив namespace; содержит сохранённые recall-tombstones."
+      },
+      "ObjectRef": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "identifier": {
+            "$ref": "#/components/schemas/ActivityId"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActivityId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "identifier"
+        ],
+        "title": "ObjectRef",
+        "description": "Ссылка на предметный объект; ID не даёт права доступа."
+      },
+      "Outcome": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "outcome",
+            "title": "Kind",
+            "default": "outcome"
+          },
+          "identifier": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+            "title": "Identifier"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "method_id": {
+            "type": "string",
+            "title": "Method Id"
+          },
+          "task": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Task"
+          },
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Actions"
+          },
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 1,
+            "title": "Conditions"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed"
+            ],
+            "title": "Result"
+          },
+          "verification": {
+            "type": "string",
+            "const": "operator_feedback",
+            "title": "Verification",
+            "default": "operator_feedback"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Quote"
+          },
+          "correction": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Correction",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "source",
+          "method_id",
+          "task",
+          "actions",
+          "conditions",
+          "result",
+          "quote"
+        ],
+        "title": "Outcome",
+        "description": "Явная обратная связь оператора; модель не вызывает этот контракт сама."
+      },
+      "ProvenanceVersions": {
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "architecture_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Version"
+          },
+          "data_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Version"
+          },
+          "storage_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProvenanceVersions",
+        "description": "Версии, при которых произведён артефакт (заполняются по применимости)."
+      },
+      "Reason": {
+        "type": "string",
+        "enum": [
+          "repeated_across_sources",
+          "model_grounded",
+          "same_statement",
+          "exact_duplicate",
+          "single_source",
+          "ungrounded_quote",
+          "evidence_kind_differs",
+          "not_promotable_kind",
+          "valid_until_passed",
+          "contradicts_active_fact"
+        ]
+      },
+      "Resolution": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "resolution",
+            "title": "Kind",
+            "default": "resolution"
+          },
+          "identifier": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+            "title": "Identifier"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "selected": {
+            "type": "string",
+            "title": "Selected"
+          },
+          "rejected": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Rejected"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Reason"
+          },
+          "effective_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Effective At"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "source",
+          "selected",
+          "rejected",
+          "reason",
+          "effective_at",
+          "recorded_at"
+        ],
+        "title": "Resolution",
+        "description": "Явное разрешение спора с основанием; исходные утверждения остаются."
+      },
+      "SequenceGap": {
+        "properties": {
+          "first": {
+            "type": "integer",
+            "title": "First"
+          },
+          "last": {
+            "type": "integer",
+            "title": "Last"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "first",
+          "last"
+        ],
+        "title": "SequenceGap",
+        "description": "Непринятый диапазон sequence, включая обе границы."
+      },
+      "SourceEntry": {
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,128}$",
+            "title": "Identifier"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/SourceInput"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BrainContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "payload",
+          "sha256",
+          "observed_at",
+          "actor"
+        ],
+        "title": "SourceEntry",
+        "description": "Неизменяемая принятая версия с серверным временем и хешем байтов UTF-8."
+      },
+      "SourceInput": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Revision"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "event_time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Event Time"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "text",
+          "event_time"
+        ],
+        "title": "SourceInput",
+        "description": "Явно переданный текст; не инструкция для сервиса и не проверенная истина."
+      },
+      "Span": {
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "type": "array",
+        "maxItems": 2,
+        "minItems": 2
+      },
+      "SpeechInput": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "media_type": {
+            "$ref": "#/components/schemas/AudioType"
+          },
+          "size": {
+            "type": "integer",
+            "maximum": 33554432.0,
+            "minimum": 1.0,
+            "title": "Size"
+          },
+          "language": {
+            "$ref": "#/components/schemas/SpeechLanguage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "media_type",
+          "size",
+          "language"
+        ],
+        "title": "SpeechInput",
+        "description": "Authorized original metadata; local paths are never supplied by source text."
+      },
+      "SpeechJob": {
+        "properties": {
+          "identifier": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "request": {
+            "$ref": "#/components/schemas/SpeechInput"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "processing",
+              "completed",
+              "failed",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "attempts": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Attempts"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "unavailable",
+                  "invalid_audio",
+                  "limit",
+                  "timeout",
+                  "failed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifier",
+          "request",
+          "status",
+          "attempts"
+        ],
+        "title": "SpeechJob",
+        "description": "Durable processing state, separate from original asset completeness."
+      },
+      "SpeechLanguage": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ru"
+        ]
+      },
+      "SpeechProcessor": {
+        "properties": {
+          "adapter": {
+            "type": "string",
+            "const": "whisper-cpp-cpu-v1",
+            "title": "Adapter",
+            "default": "whisper-cpp-cpu-v1"
+          },
+          "runtime_version": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Runtime Version"
+          },
+          "executable_sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "model_name": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Model Name"
+          },
+          "model_revision": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Model Revision"
+          },
+          "model_sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "ffmpeg_sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "ffprobe_sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "normalization": {
+            "type": "string",
+            "const": "ffmpeg-pcm-s16le-16khz-mono-v1",
+            "title": "Normalization",
+            "default": "ffmpeg-pcm-s16le-16khz-mono-v1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "runtime_version",
+          "executable_sha256",
+          "model_name",
+          "model_revision",
+          "model_sha256",
+          "ffmpeg_sha256",
+          "ffprobe_sha256"
+        ],
+        "title": "SpeechProcessor",
+        "description": "Operator-pinned runtime identity, distinct from ASR self-reported metadata."
+      },
+      "SpeechRequest": {
+        "properties": {
+          "asset_id": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "title": "Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "asset_id",
+          "language"
+        ],
+        "title": "SpeechRequest",
+        "description": "Stable request body; identity and source metadata are supplied by the server."
+      },
+      "SpeechResult": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "language": {
+            "$ref": "#/components/schemas/SpeechLanguage"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/AudioMetadata"
+          },
+          "processor": {
+            "$ref": "#/components/schemas/SpeechProcessor"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/SpeechSegment"
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "title": "Segments"
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Elapsed Ms"
+          },
+          "interpretation": {
+            "type": "string",
+            "const": "model_transcript_not_verified_fact",
+            "title": "Interpretation",
+            "default": "model_transcript_not_verified_fact"
+          },
+          "timestamp_basis": {
+            "type": "string",
+            "const": "model_estimate_in_original_audio_ms",
+            "title": "Timestamp Basis",
+            "default": "model_estimate_in_original_audio_ms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "language",
+          "metadata",
+          "processor",
+          "segments",
+          "elapsed_ms"
+        ],
+        "title": "SpeechResult",
+        "description": "Validated model output with replayable original evidence and time units."
+      },
+      "SpeechSegment": {
+        "properties": {
+          "start_ms": {
+            "$ref": "#/components/schemas/Milliseconds"
+          },
+          "end_ms": {
+            "$ref": "#/components/schemas/Milliseconds"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "speaker_label": {
+            "type": "null",
+            "title": "Speaker Label"
+          },
+          "identity_basis": {
+            "type": "string",
+            "const": "unknown",
+            "title": "Identity Basis",
+            "default": "unknown"
+          },
+          "confidence": {
+            "type": "null",
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start_ms",
+          "end_ms",
+          "text"
+        ],
+        "title": "SpeechSegment",
+        "description": "Model-estimated audio interval; no authenticated speaker inference."
+      },
+      "StreamId": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_.:@-]{1,128}$"
+      },
+      "TenantScope": {
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Tenant Id"
+          },
+          "organization_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Id"
+          },
+          "domain_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain Id"
+          },
+          "environment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tenant_id"
+        ],
+        "title": "TenantScope",
+        "description": "Иммутабельный скоуп доступа к данным.\n\nИнварианты:\n    * ``tenant_id`` непуст — скоупа «все арендаторы» не существует;\n    * производный скоуп получается только сужением (:meth:`narrow`);\n    * смена арендатора (:meth:`with_tenant` с другим tenant) отвергается."
+      },
+      "TextPart": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Index"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "End"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Digest"
+          },
+          "offset_unit": {
+            "type": "string",
+            "const": "unicode_code_point",
+            "title": "Offset Unit",
+            "default": "unicode_code_point"
+          },
+          "processor": {
+            "type": "string",
+            "const": "utf8-sentences-v1",
+            "title": "Processor",
+            "default": "utf8-sentences-v1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "start",
+          "end",
+          "text",
+          "sha256"
+        ],
+        "title": "TextPart",
+        "description": "Stable interval in the original, using Unicode code points, not bytes."
+      },
+      "Transcript": {
+        "properties": {
+          "asset_id": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "revision": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Revision"
+          },
+          "result": {
+            "$ref": "#/components/schemas/SpeechResult"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "asr",
+              "source_correction"
+            ],
+            "title": "Origin"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/ContentId"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "asset_id",
+          "revision",
+          "result",
+          "recorded_at",
+          "actor",
+          "origin",
+          "request_id"
+        ],
+        "title": "Transcript",
+        "description": "Immutable inferred speech or explicit source correction with knowledge time."
+      },
+      "TranscriptEdit": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Expected Revision"
+          },
+          "request_id": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/SpeechSegment"
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "title": "Segments"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "request_id",
+          "segments"
+        ],
+        "title": "TranscriptEdit",
+        "description": "Explicit correction requires the expected current revision and stable ID."
+      },
+      "TranscriptHit": {
+        "properties": {
+          "transcript": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "audio": {
+            "$ref": "#/components/schemas/EvidenceRef"
+          },
+          "segment_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Segment Index"
+          },
+          "segment": {
+            "$ref": "#/components/schemas/SpeechSegment"
+          },
+          "match": {
+            "type": "string",
+            "const": "lexical_substring",
+            "title": "Match",
+            "default": "lexical_substring"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "transcript",
+          "audio",
+          "segment_index",
+          "segment"
+        ],
+        "title": "TranscriptHit",
+        "description": "Lexical hit with an exact transcript and original audio interval."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "MemoryAPIKey": {
+        "type": "http",
+        "description": "Operator-issued API key; send the complete key as Bearer.",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brain Memory capture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <p class="eyebrow">BRAIN MEMORY / LOCAL CONNECTOR</p>
+    <h1>Keep the work.<br />Keep the source.</h1>
+    <p>
+      Capture marked task interactions on one approved host. No passwords, page
+      text, browsing history or background audio.
+    </p>
+    <label for="origin">Approved local host</label
+    ><select id="origin"></select>
+    <label class="toggle"
+      ><input id="enabled" type="checkbox" /> Enable task observations</label
+    >
+    <button id="apply">Apply capture settings</button
+    ><button id="sync" class="secondary">Sync queued observations</button
+    ><button id="refresh" class="secondary">Refresh status</button>
+    <p id="status" role="status">Loading saved settings…</p>
+    <small
+      >Changing host or disabling capture discards unsent observations. Sign-in
+      happens in your application. Other websites and desktop apps are not
+      observed.</small
+    >
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

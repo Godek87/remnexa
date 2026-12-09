@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.*_cache/
+node_modules/
+dist/
+*.egg-info/
+.DS_Store
+.env*
+!.env.example
+brain-memory/deploy/secrets/
+brain-memory/deploy/backups/
+brain-memory/deploy/deploy/

@@ -1,0 +1,63 @@
+{
+  "suite": "journal-replay-v1",
+  "synthetic_history": true,
+  "purpose": "deterministic storage/retrieval regression; not semantic quality proof",
+  "split": "held-out named fixture; extraction tuning examples use different names and values",
+  "model": "disabled for this replay; real extraction tested separately",
+  "full": {
+    "queries": 3,
+    "recall_at_1": 1.0,
+    "citation_precision": 1.0,
+    "p50_ms": 5.315207876265049,
+    "p95_ms": 11.571125127375126,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "archive_keyword": {
+    "queries": 3,
+    "recall_at_1": 1.0
+  },
+  "no_memory": {
+    "queries": 3,
+    "recall_at_1": 0.0
+  },
+  "serialization_bytes": 8924,
+  "competitors_run": [],
+  "quality_comparison": "not run; no superiority claim",
+  "confidence_interval": "not estimated: small regression suite, not statistical evidence",
+  "records": [
+    {
+      "days_ago": 14,
+      "query": "Kestrel recovery key",
+      "source_id": "replay-14",
+      "retrieved_ids": [
+        "replay-14"
+      ],
+      "correct": true,
+      "archive_correct": true,
+      "latency_ms": 11.571125127375126
+    },
+    {
+      "days_ago": 365,
+      "query": "Meridian recovery key",
+      "source_id": "replay-365",
+      "retrieved_ids": [
+        "replay-365"
+      ],
+      "correct": true,
+      "archive_correct": true,
+      "latency_ms": 5.105666816234589
+    },
+    {
+      "days_ago": 1825,
+      "query": "Solstice recovery key",
+      "source_id": "replay-1825",
+      "retrieved_ids": [
+        "replay-1825"
+      ],
+      "correct": true,
+      "archive_correct": true,
+      "latency_ms": 5.315207876265049
+    }
+  ]
+}

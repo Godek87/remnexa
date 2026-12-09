@@ -1,0 +1,20 @@
+{
+  "source": "owner supplied Hy-Memory-main",
+  "inspected_at": "2026-10-16",
+  "version_claim": "2.0.1 (provided source; not an online release verification)",
+  "files": {
+    "README.md": "03c09ca70cd4641b99f6ded16b6842328a6e7727cfaa9204fc3ad572709f5938",
+    "pyproject.toml": "705de648043781de5594a03af995cd474dc529a7748cf3183d68300f081e24cf",
+    "hy_memory/models/memory.py": "e71eb6cfb4220a815defe2a6f46a7f1b3841b2f8062de440f806bb2cebbcebb2",
+    "hy_memory/pipelines/writer.py": "71b99c5a3f25c2f14696cec8e12c2942a1c3ed1c7b55734ba57e1fbd9631ce9e",
+    "hy_memory/agent/reconciler.py": "6b6a6ccc311e7e9986aa9f4782adadc684958e316cf62ad58cbf4f4736721103",
+    "hy_memory/pipelines/reader_hybrid.py": "677af75b027ecc648f2543481b5ab783343e35f09b0ae7cc811b5dbcb577c614",
+    "hy_memory/pipelines/_retrieval/evolution.py": "4be775542911b218e102702c4262d509e92bb85413a4e68b2b34eeee50221090",
+    "hy_memory/pipelines/_retrieval/strength.py": "2a0fd1eef1ac5f4b58523d12d473650630a10f1e916de88bfc840b5d4f8ac165",
+    "hy_memory/coding/types.py": "8aa38f8ecc0f653b1acf66928bb8c86395d5023f708e9c6cf6a35eb6b7ef03d6",
+    "hy_memory/coding/chain_store.py": "8633f097e0ebcdf9695173f8b15c5873354692e1f1c36ceb531c4fd6ed82567c",
+    "hy_memory/utils/source_filter.py": "a3c3037c71c50f0d89598c66d08f1a0e50dd7efac3c76f081ebaf72938102211",
+    "memhub/docs/ARCHITECTURE.md": "b4b824feaa3822defef158fb4e06b16cad1f72f7915a08eedee091adbd140d27",
+    "memhub/apps/core/src/one_memory/memory_evidence_freshness.py": "0e1c4fdfb04054a249acaa3f8f56ff0115507d115082a4847ce656b66d72e77a"
+  }
+}

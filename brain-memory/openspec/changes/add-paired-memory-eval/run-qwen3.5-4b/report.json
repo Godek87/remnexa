@@ -1,0 +1,64 @@
+{
+  "suite": "paired-memory-v1",
+  "synthetic": true,
+  "questions": 16,
+  "accuracy": {
+    "memory": 1.0,
+    "no_memory": 0.25
+  },
+  "difference": 0.75,
+  "memory_worse": 0,
+  "memory_better": 12,
+  "memory_worse_share": 0.0,
+  "memory_better_share": 0.75,
+  "by_kind": {
+    "control": {
+      "questions": 4,
+      "accuracy": {
+        "memory": 1.0,
+        "no_memory": 1.0
+      },
+      "difference": 0.0,
+      "memory_worse": 0,
+      "memory_better": 0,
+      "memory_worse_share": 0.0,
+      "memory_better_share": 0.0
+    },
+    "memory": {
+      "questions": 12,
+      "accuracy": {
+        "memory": 1.0,
+        "no_memory": 0.0
+      },
+      "difference": 1.0,
+      "memory_worse": 0,
+      "memory_better": 12,
+      "memory_worse_share": 0.0,
+      "memory_better_share": 1.0
+    }
+  },
+  "answerer": [
+    "quoted-claims-v1:qwen3.5:4b-q4_K_M"
+  ],
+  "model": [
+    "qwen3.5:4b-q4_K_M"
+  ],
+  "model_digest": [
+    "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+  ],
+  "same_model_both_modes": true,
+  "significance": "not estimated: 16 paired questions, no confidence interval or test computed",
+  "conditions": {
+    "run_at": "2026-12-02T09:47:23.234093+00:00",
+    "fixture": "paired-memory-v1",
+    "retrieval": "JournalReader keyword search, graph_hops=0",
+    "context_items": 5,
+    "context_chars": 4000,
+    "facts": "explicit-fixture-not-model",
+    "model_options": {
+      "temperature": 0,
+      "num_predict": 2500,
+      "num_ctx": 8192
+    }
+  }
+}

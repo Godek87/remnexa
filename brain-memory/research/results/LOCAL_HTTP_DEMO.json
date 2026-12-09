@@ -1,0 +1,158 @@
+{
+  "scenario": "real local HTTP and Ollama; synthetic business inputs",
+  "pending": {
+    "kind": "job",
+    "identifier": "job-30adccc22494ce29848c25678652c6b5fdda88227b9ab13ba9ff516be9ce076e",
+    "source": {
+      "source": "remnexa-upload",
+      "ref": "demo-orion",
+      "revision": "1",
+      "sha256": "f357a03d139099e678ac4361cb026ac29cdd53e00140f0df23140adf2b637dbf"
+    },
+    "state": "pending",
+    "attempts": 0,
+    "lease_token": null,
+    "updated_at": "2026-10-21T19:28:38.840517Z",
+    "error": null,
+    "usage": null,
+    "fact_ids": []
+  },
+  "processing": {
+    "kind": "job",
+    "identifier": "job-30adccc22494ce29848c25678652c6b5fdda88227b9ab13ba9ff516be9ce076e",
+    "source": {
+      "source": "remnexa-upload",
+      "ref": "demo-orion",
+      "revision": "1",
+      "sha256": "f357a03d139099e678ac4361cb026ac29cdd53e00140f0df23140adf2b637dbf"
+    },
+    "state": "completed",
+    "attempts": 1,
+    "lease_token": "a78211770280438c95d16f8c13903633",
+    "updated_at": "2026-10-21T19:28:46.436979Z",
+    "error": null,
+    "usage": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "input_tokens": 944,
+      "output_tokens": 77,
+      "elapsed_ms": 7482.641750015318
+    },
+    "fact_ids": [
+      "fact-edddfb590aa003ed95e70e4e6c273b468a362b179d2964776ae06ac10ef6c45b",
+      "fact-45b8211eaeb0327ca3e951d2fc97b23384f4c69380c3dc8e0259ac341ba8ab45"
+    ]
+  },
+  "search": {
+    "facts": [
+      {
+        "kind": "fact",
+        "identifier": "fact-45b8211eaeb0327ca3e951d2fc97b23384f4c69380c3dc8e0259ac341ba8ab45",
+        "source": {
+          "source": "remnexa-upload",
+          "ref": "demo-orion",
+          "revision": "1",
+          "sha256": "f357a03d139099e678ac4361cb026ac29cdd53e00140f0df23140adf2b637dbf"
+        },
+        "claim": {
+          "subject": "The recovery code",
+          "predicate": "is",
+          "value": "cobalt-731",
+          "quote": "The recovery code is cobalt-731."
+        },
+        "event_at": "2021-01-01T00:00:00Z",
+        "observed_at": "2026-10-21T19:28:38.840517Z",
+        "projected_at": "2026-10-21T19:28:46.436979Z",
+        "extractor": "quoted-claims-v1:qwen3.5:4b-q4_K_M@d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "epistemic": "reported_candidate"
+      },
+      {
+        "kind": "fact",
+        "identifier": "fact-edddfb590aa003ed95e70e4e6c273b468a362b179d2964776ae06ac10ef6c45b",
+        "source": {
+          "source": "remnexa-upload",
+          "ref": "demo-orion",
+          "revision": "1",
+          "sha256": "f357a03d139099e678ac4361cb026ac29cdd53e00140f0df23140adf2b637dbf"
+        },
+        "claim": {
+          "subject": "Mira",
+          "predicate": "owns",
+          "value": "Project Orion",
+          "quote": "Mira owns Project Orion."
+        },
+        "event_at": "2021-01-01T00:00:00Z",
+        "observed_at": "2026-10-21T19:28:38.840517Z",
+        "projected_at": "2026-10-21T19:28:46.436979Z",
+        "extractor": "quoted-claims-v1:qwen3.5:4b-q4_K_M@d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "epistemic": "reported_candidate"
+      }
+    ],
+    "conflicts": [],
+    "channels": [
+      "keyword",
+      "entity-links",
+      "model-query-expansion"
+    ],
+    "usage": {
+      "model": "qwen3.5:4b-q4_K_M",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "input_tokens": 408,
+      "output_tokens": 77,
+      "elapsed_ms": 2820.440666284412
+    },
+    "truncated": false,
+    "degraded": false,
+    "insufficient_evidence": false,
+    "candidate_limit": 500
+  },
+  "actual_decimal_check": true,
+  "reused": {
+    "eligible": [
+      {
+        "kind": "method",
+        "identifier": "demo-decimal-v1",
+        "source": {
+          "source": "remnexa-upload",
+          "ref": "demo-outcome",
+          "revision": "1",
+          "sha256": "14ea79f3bcfdfe6df3fbbfe85a9c08c1c9d7eb490a7ff85c8fe5759c487ee260"
+        },
+        "task": "Add currency amounts",
+        "plan": "Construct Decimal values from strings and verify the exact sum.",
+        "conditions": [
+          "Python",
+          "currency"
+        ],
+        "previous": null
+      }
+    ],
+    "blocked_ids": [],
+    "evidence": [
+      {
+        "kind": "outcome",
+        "identifier": "demo-decimal-check",
+        "source": {
+          "source": "remnexa-upload",
+          "ref": "demo-outcome",
+          "revision": "1",
+          "sha256": "14ea79f3bcfdfe6df3fbbfe85a9c08c1c9d7eb490a7ff85c8fe5759c487ee260"
+        },
+        "method_id": "demo-decimal-v1",
+        "task": "Compute invoice total",
+        "actions": [
+          "Executed Decimal addition and compared exact result"
+        ],
+        "conditions": [
+          "Python",
+          "currency"
+        ],
+        "result": "passed",
+        "verification": "operator_feedback",
+        "quote": "Result: passed.",
+        "correction": ""
+      }
+    ],
+    "incomplete": false
+  }
+}

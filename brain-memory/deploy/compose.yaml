@@ -1,0 +1,89 @@
+# Start:  brain-memory/deploy/up.sh      Check:  brain-memory/deploy/check.sh
+# Ollama runs on the host (GPU); `link` forwards it onto the loopback shared by
+# api and worker, because the engine accepts models only on loopback.
+name: remnexa
+
+x-app: &app
+  image: remnexa:local
+  user: "10001"
+  volumes: ["data:/data:ro"]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  network_mode: "service:link"
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: fabric
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets: [pg_password, app_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-init.sh:/docker-entrypoint-initdb.d/10-remnexa.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "fabric"]
+      interval: 2s
+      retries: 30
+
+  setup:
+    image: remnexa:local
+    build: {context: ../.., dockerfile: brain-memory/deploy/Dockerfile}
+    entrypoint: ["/bin/sh", "/opt/deploy/bootstrap.sh"]
+    environment:
+      REMNEXA_TENANT: ${REMNEXA_TENANT:-customer}
+      REMNEXA_MODEL: ${REMNEXA_MODEL:-qwen3.5:4b-q4_K_M}
+      REMNEXA_EMBEDDING_MODEL: ${REMNEXA_EMBEDDING_MODEL-nomic-embed-text}
+    secrets: [pg_password, app_password]
+    volumes: ["data:/data"]
+    depends_on: {postgres: {condition: service_healthy}}
+    restart: "no"
+
+  link:
+    image: remnexa:local
+    entrypoint: ["python", "/opt/deploy/loopback_forward.py"]
+    environment:
+      MODEL_UPSTREAM: ${MODEL_UPSTREAM:-host.docker.internal:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:${REMNEXA_PORT:-8811}:8811"]
+    read_only: true
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    command: ["serve", "--directory", "/data/remnexa", "--host", "0.0.0.0", "--public"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      link: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8811/health/live', timeout=2)"]
+      interval: 2s
+      retries: 30
+
+  worker:
+    <<: *app
+    command: ["worker", "--directory", "/data/remnexa", "--namespace", "default"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      link: {condition: service_started}
+
+  claims:  # document claims: extraction, embeddings, vector sweep
+    <<: *app
+    entrypoint: ["python", "-m", "brain_memory.interfaces.work_cli"]
+    command: ["run", "--forever", "--directory", "/data/remnexa",
+              "--key-file", "/data/remnexa/owner.token", "--namespace", "default"]
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      link: {condition: service_started}
+
+secrets:
+  pg_password: {file: ./secrets/pg_password}
+  app_password: {file: ./secrets/app_password}
+
+volumes:
+  pgdata:
+  data:

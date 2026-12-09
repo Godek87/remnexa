@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "os": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.4",
+  "probe": "real NSWorkspace.frontmostApplication",
+  "allowed_app": "com.microsoft.VSCode",
+  "originals": 1,
+  "cli_restart_and_receipts": true,
+  "postgres_reopen": true,
+  "live_erasure": true,
+  "attention_or_business_success": false,
+  "filesystem_or_media_capture": false,
+  "synthetic_identity_and_isolated_tenants": true
+}

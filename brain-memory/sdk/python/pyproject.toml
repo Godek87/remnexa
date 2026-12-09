@@ -1,0 +1,31 @@
+[project]
+name = "remnexa"
+version = "0.1.0a1"
+description = "Python SDK for the Remnexa memory API: sourced, versioned, time-aware memory for AI apps."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["httpx>=0.27,<1"]
+keywords = ["ai", "memory", "agents", "llm", "rag"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.3,<3; python_version >= '3.10'"]
+
+[project.scripts]
+remnexa-mcp = "remnexa.mcp_server:main"
+
+[project.urls]
+Homepage = "https://remnexa.com"
+Source = "https://github.com/Godek87/remnexa"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/remnexa"]

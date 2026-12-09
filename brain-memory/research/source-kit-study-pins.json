@@ -1,0 +1,75 @@
+{
+  "manifest": "source-kit-manifest.json",
+  "files": [
+    {
+      "path": "sources/hindsight/hindsight-api-slim/hindsight_api/engine/retain/types.py",
+      "sha256": "d2a93668652d27d8c1e131cd9cc5e160b617e1a1b91369e624b6d53692c65c72",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/hindsight/hindsight-api-slim/hindsight_api/engine/retain/fact_storage.py",
+      "sha256": "911a43f671e3acd04afa9b4252c6b73cb0b097f550233c3642bd473dcec16054",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/hindsight/hindsight-api-slim/hindsight_api/engine/consolidation/triage.py",
+      "sha256": "ad8310402311140104ae0e20daf3a5bc112b15fb030123385ed7af34b3e0e508",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/hindsight/hindsight-system-tests/tests/test_31_mental_model_staleness.py",
+      "sha256": "36aa346004d7f40d5de55b2b1dbd33777abbfe905ea9c0d0773a9fa639526465",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/graphiti/graphiti_core/edges.py",
+      "sha256": "637732ae4291ca0e5b53e43dd92be6f46a91e352719cb7ea1570ebab7d5d0e33",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/graphiti/graphiti_core/utils/maintenance/temporal_edge_utils.py",
+      "sha256": "a86f7bc023e60c4a085677d589f9f183424eeb7324464149cddb344d052922fb",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/graphiti/tests/utils/maintenance/test_temporal_edge_utils.py",
+      "sha256": "f43e8efa86653bd007a6e01a66c1f984a3845d87a81cc5b2756800fa1ac8462c",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/letta-code/src/memory-constraints.ts",
+      "sha256": "8a1dd24323b4c89315a9daa0a5f33802235b18088f53021a1626247e317f5da7",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/letta-code/src/backend/local-backend-context-pressure.test.ts",
+      "sha256": "366b0b808c33de56cccd46224496c6d5eaab49f0f830d7ea974f1f5e59b5d49a",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/letta-code/src/agent/memory-conflict-repair.ts",
+      "sha256": "d45b77562bb6954e3d265a804803de32d424f6faf31b0c5940bc8ed109d9589e",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/mem0/mem0/memory/main.py",
+      "sha256": "f329ca4a17af1fbefb32ac10d4cc7ae7ddbdb7435a87eb74c30915cff98b8b7c",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/hy-memory/hy_memory/coding/types.py",
+      "sha256": "8aa38f8ecc0f653b1acf66928bb8c86395d5023f708e9c6cf6a35eb6b7ef03d6",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "sources/hy-memory/tests/coding/test_fact_reconciler.py",
+      "sha256": "3e2a9914586263cffbedcc17f04e7f56577e96292232848cac2ab717e2eb7edc",
+      "study": "targeted sections; not full repository execution"
+    },
+    {
+      "path": "MEMORYLAKE_NOTES_RU.txt",
+      "sha256": "52d6d5d852278e02e98063dc10c6bb2243c0cdc0151760bc4ecbee2233ab6462",
+      "study": "targeted sections; not full repository execution"
+    }
+  ]
+}

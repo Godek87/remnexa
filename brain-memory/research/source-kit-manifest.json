@@ -1,0 +1,92 @@
+{
+  "collection_date_user_timezone": "2026-10-21",
+  "timezone": "Europe/Istanbul",
+  "packaged_at_utc": "2026-10-21T13:47:58.314526+00:00",
+  "format": "Complete tracked source snapshots at pinned commits, including initialized submodules.",
+  "exclusions": [
+    "Git object database and full commit history",
+    "Untracked build outputs and installed dependencies",
+    "External model weights, datasets, releases, and private cloud services not tracked in these repositories"
+  ],
+  "source_validation": "Each included source file is verified against the Git blob SHA-1 of the pinned tree; source SHA-256 hashes are in FILE_SHA256SUMS.txt.",
+  "repositories": [
+    {
+      "name": "hindsight",
+      "repository": "https://github.com/vectorize-io/hindsight",
+      "commit": "48bd16e82fe3f279150ec4e8b57d786de68ade3a",
+      "commit_url": "https://github.com/vectorize-io/hindsight/commit/48bd16e82fe3f279150ec4e8b57d786de68ade3a",
+      "commit_date": "2026-10-21T13:34:23+02:00",
+      "branch": "main",
+      "declared_root_license": "MIT",
+      "root_license_path": "sources/hindsight/LICENSE",
+      "license_note": "Original licenses/notices are preserved; individual files and bundled dependencies may have additional applicable licenses.",
+      "files_including_submodules": 5284,
+      "uncompressed_bytes": 261877190,
+      "submodules": []
+    },
+    {
+      "name": "graphiti",
+      "repository": "https://github.com/getzep/graphiti",
+      "commit": "8e320f880e7d169a907dbf2a7ac4188586c03b55",
+      "commit_url": "https://github.com/getzep/graphiti/commit/8e320f880e7d169a907dbf2a7ac4188586c03b55",
+      "commit_date": "2026-10-21T02:47:23Z",
+      "branch": "main",
+      "declared_root_license": "Apache-2.0",
+      "root_license_path": "sources/graphiti/LICENSE",
+      "license_note": "Original licenses/notices are preserved; individual files and bundled dependencies may have additional applicable licenses.",
+      "files_including_submodules": 424,
+      "uncompressed_bytes": 23149838,
+      "submodules": []
+    },
+    {
+      "name": "letta-code",
+      "repository": "https://github.com/letta-ai/letta-code",
+      "commit": "c25f091d0fce1f032e5cdf67ce131d5b474e6576",
+      "commit_url": "https://github.com/letta-ai/letta-code/commit/c25f091d0fce1f032e5cdf67ce131d5b474e6576",
+      "commit_date": "2026-10-20T20:54:24-07:00",
+      "branch": "main",
+      "declared_root_license": "Apache-2.0",
+      "root_license_path": "sources/letta-code/LICENSE",
+      "license_note": "Original licenses/notices are preserved; individual files and bundled dependencies may have additional applicable licenses.",
+      "files_including_submodules": 2643,
+      "uncompressed_bytes": 56113617,
+      "submodules": []
+    },
+    {
+      "name": "mem0",
+      "repository": "https://github.com/mem0ai/mem0",
+      "commit": "2c81af3bbe27d9bccb09c772d583df9e9be72ee5",
+      "commit_url": "https://github.com/mem0ai/mem0/commit/2c81af3bbe27d9bccb09c772d583df9e9be72ee5",
+      "commit_date": "2026-10-20T21:16:17-04:00",
+      "branch": "main",
+      "declared_root_license": "Apache-2.0",
+      "root_license_path": "sources/mem0/LICENSE",
+      "license_note": "Original licenses/notices are preserved; individual files and bundled dependencies may have additional applicable licenses.",
+      "files_including_submodules": 1914,
+      "uncompressed_bytes": 52349996,
+      "submodules": [
+        {
+          "path": "sources/mem0/evaluation",
+          "commit": "4b61c5d31b9c668a12b4f5e78064248a02c82d2b",
+          "repository": "https://github.com/mem0ai/memory-benchmarks"
+        }
+      ]
+    },
+    {
+      "name": "hy-memory",
+      "repository": "https://github.com/Tencent-Hunyuan/Hy-Memory",
+      "commit": "e3b5a1bc9c12063792b68389a443e68a7a099ce3",
+      "commit_url": "https://github.com/Tencent-Hunyuan/Hy-Memory/commit/e3b5a1bc9c12063792b68389a443e68a7a099ce3",
+      "commit_date": "2026-10-21T20:50:45+08:00",
+      "branch": "main",
+      "declared_root_license": "Apache-2.0",
+      "root_license_path": "sources/hy-memory/LICENSE",
+      "license_note": "Original licenses/notices are preserved; individual files and bundled dependencies may have additional applicable licenses.",
+      "files_including_submodules": 1748,
+      "uncompressed_bytes": 42276887,
+      "submodules": []
+    }
+  ],
+  "source_files_total": 12013,
+  "source_bytes_total": 435767528
+}

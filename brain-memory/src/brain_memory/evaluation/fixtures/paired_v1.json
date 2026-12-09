@@ -1,0 +1,62 @@
+{
+  "suite": "paired-memory-v1",
+  "synthetic": true,
+  "note": "Invented organisations, people and values. Not real data and not a public benchmark.",
+  "event_time": "2026-06-01T09:00:00Z",
+  "sources": [
+    {
+      "id": "paired-v1-kestrel",
+      "text": "Kestrel Freight renewed its warehouse lease in Tallinn. The new monthly rent is 18400 euros. Kestrel Freight's operations lead is Ines Haddad.",
+      "facts": [
+        {"subject": "Kestrel Freight", "predicate": "monthly warehouse rent", "value": "18400 euros", "quote": "The new monthly rent is 18400 euros."},
+        {"subject": "Kestrel Freight", "predicate": "operations lead", "value": "Ines Haddad", "quote": "Kestrel Freight's operations lead is Ines Haddad."},
+        {"subject": "Kestrel Freight", "predicate": "warehouse city", "value": "Tallinn", "quote": "Kestrel Freight renewed its warehouse lease in Tallinn."}
+      ]
+    },
+    {
+      "id": "paired-v1-orion",
+      "text": "Project Orion moved its launch to 14 September. The Orion staging database is called lark-07. Bastien Moreau approves Orion releases.",
+      "facts": [
+        {"subject": "Project Orion", "predicate": "launch date", "value": "14 September", "quote": "Project Orion moved its launch to 14 September."},
+        {"subject": "Project Orion", "predicate": "staging database", "value": "lark-07", "quote": "The Orion staging database is called lark-07."},
+        {"subject": "Project Orion", "predicate": "release approver", "value": "Bastien Moreau", "quote": "Bastien Moreau approves Orion releases."}
+      ]
+    },
+    {
+      "id": "paired-v1-meridian",
+      "text": "The Meridian contract with Solvane Labs has a payment term of 45 days. Meridian invoices are sent in Swiss francs. The Meridian contract ends on 31 March 2028.",
+      "facts": [
+        {"subject": "Meridian contract", "predicate": "payment term", "value": "45 days", "quote": "The Meridian contract with Solvane Labs has a payment term of 45 days."},
+        {"subject": "Meridian invoices", "predicate": "currency", "value": "Swiss francs", "quote": "Meridian invoices are sent in Swiss francs."},
+        {"subject": "Meridian contract", "predicate": "end date", "value": "31 March 2028", "quote": "The Meridian contract ends on 31 March 2028."}
+      ]
+    },
+    {
+      "id": "paired-v1-team",
+      "text": "Greta Lindqvist chose Postgres for the Atlas ledger. The Atlas on-call rotation changes every Tuesday. Hiro Tanaka owns the Atlas billing service.",
+      "facts": [
+        {"subject": "Atlas ledger", "predicate": "database chosen by Greta Lindqvist", "value": "Postgres", "quote": "Greta Lindqvist chose Postgres for the Atlas ledger."},
+        {"subject": "Atlas on-call rotation", "predicate": "changes on", "value": "Tuesday", "quote": "The Atlas on-call rotation changes every Tuesday."},
+        {"subject": "Atlas billing service", "predicate": "owner", "value": "Hiro Tanaka", "quote": "Hiro Tanaka owns the Atlas billing service."}
+      ]
+    }
+  ],
+  "questions": [
+    {"id": "m01", "kind": "memory", "question": "What is the monthly warehouse rent of Kestrel Freight?", "accepted": ["18400", "18,400", "18 400"]},
+    {"id": "m02", "kind": "memory", "question": "Who is the operations lead at Kestrel Freight?", "accepted": ["Ines Haddad"]},
+    {"id": "m03", "kind": "memory", "question": "In which city is the Kestrel Freight warehouse?", "accepted": ["Tallinn"]},
+    {"id": "m04", "kind": "memory", "question": "When is the Project Orion launch?", "accepted": ["14 September", "September 14"]},
+    {"id": "m05", "kind": "memory", "question": "What is the name of the Orion staging database?", "accepted": ["lark-07"]},
+    {"id": "m06", "kind": "memory", "question": "Who approves Orion releases?", "accepted": ["Bastien Moreau"]},
+    {"id": "m07", "kind": "memory", "question": "What is the payment term of the Meridian contract?", "accepted": ["45 days", "45"]},
+    {"id": "m08", "kind": "memory", "question": "In which currency are Meridian invoices sent?", "accepted": ["Swiss franc", "CHF"]},
+    {"id": "m09", "kind": "memory", "question": "When does the Meridian contract end?", "accepted": ["31 March 2028", "March 31, 2028", "2028-03-31"]},
+    {"id": "m10", "kind": "memory", "question": "Which database did Greta Lindqvist choose for the Atlas ledger?", "accepted": ["Postgres"]},
+    {"id": "m11", "kind": "memory", "question": "On which day does the Atlas on-call rotation change?", "accepted": ["Tuesday"]},
+    {"id": "m12", "kind": "memory", "question": "Who owns the Atlas billing service?", "accepted": ["Hiro Tanaka"]},
+    {"id": "c01", "kind": "control", "question": "What is 12 multiplied by 12?", "accepted": ["144"]},
+    {"id": "c02", "kind": "control", "question": "What is the capital of France?", "accepted": ["Paris"]},
+    {"id": "c03", "kind": "control", "question": "How many days are in a week?", "accepted": ["7", "seven"]},
+    {"id": "c04", "kind": "control", "question": "What is the chemical symbol for water?", "accepted": ["H2O"]}
+  ]
+}

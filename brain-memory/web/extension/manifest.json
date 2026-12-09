@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Brain Memory — approved task capture",
+  "version": "0.1.0",
+  "description": "Explicit local task observations with durable delivery and source evidence.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "webNavigation"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "incognito": "not_allowed"
+}

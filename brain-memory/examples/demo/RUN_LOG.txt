@@ -1,0 +1,65 @@
+[   0.0s] 1. Upload two documents
+[   0.0s]   stored contract-northwind-b3f587 r1 sha256=c710fcf4b0860364…
+[   0.1s]   stored meeting-notes-b3f587 r1 sha256=e556a47167a21720…
+[   0.1s] 2. Wait for the local model to extract facts
+[   6.3s]   extracted meeting-notes-b3f587 r1 by qwen3.5:4b-q4_K_M in 2.0s
+[   6.3s]   extracted contract-northwind-b3f587 r1 by qwen3.5:4b-q4_K_M in 2.2s
+[   6.3s] 3. Search: exact quote + source version
+[   6.3s]   "Northwind Logistics agreed to payment terms of net 30 days for all invoices."
+[   6.3s]     source=contract-northwind-b3f587 revision=1 sha256=c710fcf4b0860364… (reported_candidate)
+[   6.3s]   verified: quote is verbatim in the original, sha256 matches
+[   6.3s] 4. Correct the fact (revision 2, effective 2026-06-01)
+[   7.4s]   stored contract-northwind-b3f587 r2 sha256=88574770bd0dc2a9…
+[  10.5s]   extracted contract-northwind-b3f587 r2 by qwen3.5:4b-q4_K_M in 2.2s
+[  10.6s]   today:
+[  10.6s]   "Northwind Logistics agreed to payment terms of net 45 days for all invoices."
+[  10.6s]     source=contract-northwind-b3f587 revision=2 sha256=88574770bd0dc2a9… (reported_candidate)
+[  10.6s]   as of 2026-04-01 (valid_at):
+[  10.6s]   "Northwind Logistics agreed to payment terms of net 30 days for all invoices."
+[  10.6s]     source=contract-northwind-b3f587 revision=1 sha256=c710fcf4b0860364… (reported_candidate)
+[  10.6s]   as known at 2026-12-02T04:35:32 (known_at), before the correction:
+[  10.6s]   "Northwind Logistics agreed to payment terms of net 30 days for all invoices."
+[  10.6s]     source=contract-northwind-b3f587 revision=1 sha256=c710fcf4b0860364… (reported_candidate)
+[  10.6s] 5. Forget the meeting notes
+[  10.7s]   erased: no search hit, original returns 404
+[  10.7s] 6. Same questions through remnexa-mcp (memory_search)
+[  11.3s]   "Northwind Logistics agreed to payment terms of net 45 days for all invoices."
+[  11.3s]     source=contract-northwind-b3f587 revision=2 sha256=88574770bd0dc2a9… (reported_candidate)
+[  11.6s]   forgotten notes via MCP: no facts from meeting-notes-b3f587
+[  11.6s] 7. Activity trail: what happened with a contract over the week
+[  11.6s]   stored activity-b3f587-0 r1 sha256=6c20f0d41c7f8b8e…
+[  11.7s]   stored activity-b3f587-1 r1 sha256=5fec7427ee24e156…
+[  11.7s]   stored activity-b3f587-2 r1 sha256=6d5038b412e7a731…
+[  11.7s]   stored activity-b3f587-3 r1 sha256=c07f9ea709379166…
+[  11.7s]   stored activity-b3f587-4 r1 sha256=983899937f92e8f2…
+[  11.8s]   stored activity-b3f587-5 r1 sha256=e1dda6ff59e35fa3…
+[  32.4s]   extracted activity-b3f587-3 r1 by qwen3.5:4b-q4_K_M in 3.8s
+[  32.4s]   extracted activity-b3f587-2 r1 by qwen3.5:4b-q4_K_M in 2.5s
+[  32.4s]   extracted activity-b3f587-5 r1 by qwen3.5:4b-q4_K_M in 2.1s
+[  32.4s]   extracted activity-b3f587-1 r1 by qwen3.5:4b-q4_K_M in 3.7s
+[  32.4s]   extracted activity-b3f587-4 r1 by qwen3.5:4b-q4_K_M in 2.9s
+[  32.4s]   extracted activity-b3f587-0 r1 by qwen3.5:4b-q4_K_M in 2.2s
+[  32.5s]   what happened with contract K-b3f587, in time order:
+[  32.5s]   2026-11-24 09:12  Olga Petrova uploaded the supply contract K-b3f587 with Acme Corp.
+[  32.5s]   2026-11-24 11:40  Olga Petrova emailed the supply contract K-b3f587 to lawyer Mark Diaz.
+[  32.5s]   2026-11-26 16:05  Mark Diaz returned the supply contract K-b3f587 with one change: delivery within 21 days instead of 14.
+[  32.5s]   2026-11-27 10:30  Olga Petrova sent the revised supply contract K-b3f587 to Acme Corp.
+[  32.5s]   2026-11-29 14:20  Call transcript: Acme Corp asked Olga Petrova to add a penalty clause to the supply contract K-b3f587.
+[  32.5s]   2026-11-30 17:45  Acme Corp signed the supply contract K-b3f587.
+[  32.5s]   verified: all 6 events found, each with its own time
+[  32.5s] 8. Claude Code with the Remnexa MCP server
+[  42.0s]   Northwind Logistics agreed to net 45 days: "Northwind Logistics agreed to payment terms of net 45 days for all invoices." The quote comes from `contract-northwind-e3fdfc`, revision 2, dated 2026-06-01, and three more uploads of the same file say the same thing; it's still marked as a reported candidate and there are no conflicts.
+[  56.5s]   I found six events for contract K-b3f587 between 24 and 30 Nov 2026 (times in UTC):
+  
+  1. **2026-11-24 09:12**: Olga Petrova uploaded the contract with Acme Corp. *"Olga Petrova uploaded the supply contract K-b3f587 with Acme Corp."* (activity-b3f587-0)
+  2. **2026-11-24 11:40**: She emailed it to lawyer Mark Diaz. *"Olga Petrova emailed the supply contract K-b3f587 to lawyer Mark Diaz."* (activity-b3f587-1)
+  3. **2026-11-26 16:05**: Mark Diaz sent it back with one change: delivery within 21 days instead of 14. *"…delivery within 21 days instead of 14."* (activity-b3f587-2)
+  4. **2026-11-27 10:30**: Olga Petrova sent the revised contract to Acme Corp. *"Olga Petrova sent the revised supply contract K-b3f587 to Acme Corp."* (activity-b3f587-3)
+  5. **2026-11-29 14:20**: On a call, Acme Corp asked her to add a penalty clause. *"Call transcript: Acme Corp asked Olga Petrova to add a penalty clause…"* (activity-b3f587-4)
+  6. **2026-11-30 17:45**: Acme Corp signed the contract. *"Acme Corp signed the supply contract K-b3f587."* (activity-b3f587-5)
+  
+  - **Penalty clause:** The memory doesn't say whether the penalty clause was added before Acme signed.
+  - **Status of these facts:** All six are marked `reported_candidate`. A local model pulled them from uploaded text, and they haven't been verified.
+  - **Possible missing events:** The search results were cut off at the limit, so there may be more events for this contract that weren't returned.
+  - **Similar contracts:** The results also included K-aac37c and K-d4853e, which have the same event history. That overlap is why the search flagged "conflicts". I left both out of the list.
+[  56.5s] PASS

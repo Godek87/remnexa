@@ -1,0 +1,136 @@
+[project]
+name = "brain-data"
+version = "0.1.0"
+description = "Brain Engine Data Plane: реестр источников данных (CH-007 add-data-source-registry)"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+dependencies = [
+    "brain-fabric",
+    "psycopg>=3.3.5",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+# Тяжёлые драйверы источников — по коннекторам (design.md §Форма): ядро реестра
+# зависит только от psycopg + pydantic + brain-fabric. Коннекторы — объём D2.
+mysql = [
+    "mysql-connector-python>=9.0",
+]
+files = [
+    "openpyxl>=3.1",
+]
+s3 = [
+    "boto3>=1.35",
+]
+# Хранение материализованных датасетов в Parquet (CH-010, design.md решение
+# владельца 2026-09-03): pyarrow за extra, ядро каталога живёт без него.
+datasets = [
+    "pyarrow>=17.0",
+]
+# Реальные энкодеры эмбеддингов (CH-012, design.md решение 4, INV-ML-001-дух):
+# ядро brain-data НЕ импортирует ML-бэкенды — референс тестов StubEmbeddingModel
+# без ML-зависимостей. Extra объявлен под будущий infrastructure-адаптер
+# реального энкодера (Out of Scope волны 1 — придёт по потребности волны 3).
+embeddings = [
+    "sentence-transformers>=3.0",
+]
+# Векторные бэкенды CH-013 за extras (design.md решение 3, INV-ML-001-дух): ядро
+# реестра НЕ импортирует драйверы — адаптеры (QdrantBackend/TurboVecBackend)
+# импортируют клиент лениво за guard'ом внутри методов. Оба — embedded:
+# qdrant-client 1.19 держит local mode (QdrantClient(":memory:")/path=), turbovec
+# 1.0.0 (MIT) — библиотека IdMapIndex; живой прогон и бенчмарк без сервера.
+qdrant = [
+    "qdrant-client>=1.19",
+]
+turbovec = [
+    "turbovec>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "psycopg[binary]>=3.3.5",
+    # Живые CH-013-тесты трёх адаптеров и бенчмарк 4.2 исполняются без сервера
+    # (qdrant local mode + turbovec embedded) — драйверы в dev-группе (лёгкие),
+    # чтобы гейт pytest -m integration прогонял все три бэкенда живьём.
+    "qdrant-client>=1.19",
+    "turbovec>=1.0",
+    "numpy>=2.0",
+    # Живые parquet-тесты CH-010/011/012 (материализация/проекции) — pyarrow в dev.
+    "pyarrow>=17.0",
+]
+
+[tool.uv.sources]
+brain-fabric = { path = "../brain-fabric", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brain_data"]
+
+# Python_Professional_Engineering_Standards_2026-08-31.md §12–13: не ослаблять без ADR.
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "TCH", "RUF",
+    "ANN", "S", "C90",
+    "D",                 # Google-докстринги (стандарт §10, PEP 257)
+]
+ignore = [
+    "D203", "D213",                # конфликтующие пары pydocstyle
+    "RUF001", "RUF002", "RUF003",  # тексты проекта — на русском, кириллица намеренна
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-type-checking]
+# Pydantic вычисляет аннотации в рантайме — их импорты не убирать в TYPE_CHECKING.
+runtime-evaluated-base-classes = [
+    "pydantic.BaseModel",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "D",       # тесты документируются именами
+    "S101",    # assert — основа pytest
+    "ANN",     # сигнатуры тестов очевидны
+]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src", "tests"]
+mypy_path = "src"
+
+# Тяжёлые драйверы источников — optional-extras (mysql/files/s3), в окружении
+# ядра/CI отсутствуют. Их импорт лениво за guard'ом; для mypy без extras стабов
+# нет — игнорируем отсутствие импортов ровно для этих модулей (не глобально).
+[[tool.mypy.overrides]]
+module = ["mysql.*", "boto3.*", "openpyxl.*", "pyarrow.*"]
+ignore_missing_imports = true
+
+# Драйверы векторных бэкендов CH-013 за extras: qdrant-client не поставляет
+# py.typed-стабы для всех символов, turbovec — Rust-биндинг без стабов. Узко
+# игнорируем отсутствие типов ровно для них (прецедент выше), не глобально.
+[[tool.mypy.overrides]]
+module = ["qdrant_client.*", "turbovec.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+markers = [
+    "integration: живой внешний процесс/СУБД (PostgreSQL); без них пропускается",
+]

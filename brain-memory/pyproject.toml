@@ -1,0 +1,62 @@
+[project]
+name = "brain-memory"
+version = "0.2.0a1"
+description = "Brain Engine: sourced and versioned memory foundation"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+dependencies = [
+    "brain-fabric",
+    "brain-data",
+    "pydantic>=2.12",
+    "markdown-it-py>=4,<5",
+]
+
+[project.scripts]
+remnexa = "brain_memory.interfaces.cli:main"
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.3.5"]
+server = ["httpx>=0.28,<1", "fastapi>=0.141,<1", "uvicorn>=0.52,<1", "psycopg[binary]>=3.3.5"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "psycopg[binary]>=3.3.5", "fastapi>=0.141,<1", "uvicorn>=0.52,<1", "httpx>=0.28"]
+
+[tool.uv.sources]
+brain-fabric = { path = "../brain-fabric", editable = true }
+brain-data = { path = "../brain-data", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brain_memory"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+# sdk/ is a separate distribution (Python >=3.9) with its own tests; py314 rules
+# would rewrite it into syntax older Pythons cannot import.
+extend-exclude = ["sdk"]
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "TCH", "RUF", "ANN", "S", "C90", "D"]
+ignore = ["D203", "D213", "RUF001", "RUF002", "RUF003"]
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel", "brain_memory.domain.models.MemoryModel"]
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "S101", "ANN"]
+# Operator scripts: local HTTP/docker calls and asserts as step checks.
+"{examples/demo,examples/bench,deploy}/*.py" = ["D", "S101", "S310", "S311", "S603", "S607", "C901"]
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src", "tests", "research"]
+mypy_path = "src"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-config --strict-markers"
+markers = ["integration: живой PostgreSQL с FORCE RLS и рестартом, без skip"]
