@@ -1,20 +1,43 @@
 name: Publish Python SDK to PyPI
+# Bump `version` in brain-memory/sdk/python/pyproject.toml and push to main:
+# the package is published to PyPI and a GitHub release vX.Y.Z is created.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: [brain-memory/sdk/python/pyproject.toml]
   workflow_dispatch:
+concurrency: publish
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write
-      contents: read
+      contents: write
     defaults:
       run:
         working-directory: brain-memory/sdk/python
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv build
-      - run: uv publish --trusted-publishing always
+      - name: Read version and check PyPI
+        id: v
+        run: |
+          V=$(python3 -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/remnexa/$V/json")
+          if [ "$CODE" = 200 ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; echo "remnexa $V already on PyPI, skipping"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.exists == 'false'
+        run: uv build
+      - if: steps.v.outputs.exists == 'false'
+        run: uv run --isolated --no-project --with dist/*.whl python -c "import remnexa"
+      - if: steps.v.outputs.exists == 'false'
+        run: uv publish --trusted-publishing always
+      - if: steps.v.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          PRE=""; case "$V" in *a*|*b*|*rc*) PRE="--prerelease";; esac
+          gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "remnexa $V" $PRE \
+            --notes "Published to PyPI: https://pypi.org/project/remnexa/$V/ — \`pip install \"remnexa[mcp]==$V\"\`"
