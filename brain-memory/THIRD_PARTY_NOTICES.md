@@ -1,16 +1,13 @@
 # Third-party provenance
 
 Existing adaptations and the retained Apache-2.0 notice are documented in
-`third_party/NOTICE.md` and `third_party/Hy-Memory-LICENSE`. Preserve both files.
-The Hy-inspired BM25/RRF, source-filter and revision mechanisms were modified to
-use immutable Brain contracts, namespace authorization and deterministic budgets;
-none of their scores is treated as truth confidence.
+`third_party/NOTICE.md` and the license files in `third_party/`. Preserve them.
 
 The 2026-10-21 source kit is reference material, not redistributed inside this
 package. Exact repository revisions and per-file study hashes are in
 `research/source-kit-manifest.json` and `research/source-kit-study-pins.json`.
 
-Hindsight (MIT), Graphiti, Letta Code, Mem0 and Hy-Memory (declared Apache-2.0)
+Hindsight (MIT), Graphiti, Letta Code, and Mem0
 were inspected at those revisions. Graphiti's inspected `edges.py` additionally
 carries Zep Software's Apache-2.0 header. No implementation source from these
 newly inspected files was copied into this delivery; architectural mechanisms

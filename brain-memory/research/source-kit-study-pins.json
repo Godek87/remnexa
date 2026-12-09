@@ -57,16 +57,6 @@
       "study": "targeted sections; not full repository execution"
     },
     {
-      "path": "sources/hy-memory/hy_memory/coding/types.py",
-      "sha256": "8aa38f8ecc0f653b1acf66928bb8c86395d5023f708e9c6cf6a35eb6b7ef03d6",
-      "study": "targeted sections; not full repository execution"
-    },
-    {
-      "path": "sources/hy-memory/tests/coding/test_fact_reconciler.py",
-      "sha256": "3e2a9914586263cffbedcc17f04e7f56577e96292232848cac2ab717e2eb7edc",
-      "study": "targeted sections; not full repository execution"
-    },
-    {
       "path": "MEMORYLAKE_NOTES_RU.txt",
       "sha256": "52d6d5d852278e02e98063dc10c6bb2243c0cdc0151760bc4ecbee2233ab6462",
       "study": "targeted sections; not full repository execution"

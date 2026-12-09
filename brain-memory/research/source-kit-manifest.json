@@ -71,20 +71,6 @@
           "repository": "https://github.com/mem0ai/memory-benchmarks"
         }
       ]
-    },
-    {
-      "name": "hy-memory",
-      "repository": "https://github.com/Tencent-Hunyuan/Hy-Memory",
-      "commit": "e3b5a1bc9c12063792b68389a443e68a7a099ce3",
-      "commit_url": "https://github.com/Tencent-Hunyuan/Hy-Memory/commit/e3b5a1bc9c12063792b68389a443e68a7a099ce3",
-      "commit_date": "2026-10-21T20:50:45+08:00",
-      "branch": "main",
-      "declared_root_license": "Apache-2.0",
-      "root_license_path": "sources/hy-memory/LICENSE",
-      "license_note": "Original licenses/notices are preserved; individual files and bundled dependencies may have additional applicable licenses.",
-      "files_including_submodules": 1748,
-      "uncompressed_bytes": 42276887,
-      "submodules": []
     }
   ],
   "source_files_total": 12013,

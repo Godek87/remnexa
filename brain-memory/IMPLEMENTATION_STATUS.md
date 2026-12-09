@@ -147,7 +147,7 @@ Owner steering (2026-10-22): finish the complete implementation prompt first.
 Only afterwards read `brain-memory-metamodel-integration-analysis-2026-10-22.md`
 and `JEV_JEPA_NACE_RESEARCH_RU.md`; these are read/consider-only, not authorization
 to implement their proposed integration. They have not been read in this slice.
-`Hy-Memory-main`, `memory-source-kit`, `GLiNER2-main`, `Jeva-main` and ZIP files
+`memory-source-kit`, `GLiNER2-main`, `Jeva-main` and ZIP files
 stay local and are not included in commits. Current continuation follows the
 owner's main-branch instructions. The MV3 slice received limited independent
 read-only agent review; three findings were fixed and covered by browser regressions. This is not a complete
