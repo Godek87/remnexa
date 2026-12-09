@@ -50,6 +50,7 @@ max-complexity = 10
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "S101", "ANN"]
 # Operator scripts: local HTTP/docker calls and asserts as step checks.
+"benchmarks/**" = ["D", "E501", "S608", "SIM115"]
 "{examples/demo,examples/bench,deploy}/*.py" = ["D", "S101", "S310", "S311", "S603", "S607", "C901"]
 [tool.mypy]
 python_version = "3.14"
