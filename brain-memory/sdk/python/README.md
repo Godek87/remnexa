@@ -3,7 +3,7 @@
 Sourced, versioned, time-aware memory for AI applications and agents.
 Wraps the Remnexa REST `/v1` API (`docs/openapi.json`, stable core).
 
-> Status: `0.1.0a1`, pre-release. Not yet published to PyPI. The API key is issued
+> Status: `0.1.0a1`, pre-release, on [PyPI](https://pypi.org/project/remnexa/). The API key is issued
 > by your Remnexa operator; keep it on your backend, never in a browser bundle.
 
 **Full developer guide:** [docs/SDK_PYTHON.md](../../docs/SDK_PYTHON.md). It covers
@@ -12,7 +12,7 @@ concepts, time travel, reading results, errors, retries, LLM usage, testing and 
 ## Install
 
 ```bash
-pip install ./sdk/python        # from this repository, until PyPI release
+pip install remnexa            # or "remnexa[mcp]" for the MCP server
 ```
 
 Python 3.9+, one dependency (`httpx`).

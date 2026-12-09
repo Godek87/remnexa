@@ -15,7 +15,7 @@ There is no separate database. Code: `sdk/python/src/remnexa/mcp_server.py`.
 ## Quickstart (3 commands)
 
 ```bash
-uv tool install "./brain-memory/sdk/python[mcp]"          # 1. install
+uv tool install "remnexa[mcp]"                        # 1. install
 remnexa-mcp setup claude-code --namespace project          # 2. paste the key when asked
 claude                                                     # 3. ask: "what does the contract say about payment?"
 ```
