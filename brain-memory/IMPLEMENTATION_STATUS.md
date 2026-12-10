@@ -6,7 +6,7 @@ by the owner's explicit instruction on 2026-10-25. Earlier branch restrictions
 and task queues are no longer active. See the root `AGENTS.md`.
 All committed connector/MV3 work and the desktop slice are on main. The real
 macOS → CLI → PostgreSQL path was qualified on 2026-10-25; it remains an explicit,
-bounded experimental adapter: see [DESKTOP.md](docs/DESKTOP.md).
+bounded experimental adapter: see [DESKTOP.md](https://remnexa-site.davletvm.workers.dev/developers).
 The Python engineering standard remains mandatory.
 
 ## Audit baseline
@@ -79,13 +79,13 @@ provide partial evidence only. Full browser/media/archive coverage stays open.
 Next concrete step: finish stage 5 with reconciliation against current provider
 access and policy-controlled propagation. Signed hints are persisted, deduplicated
 and marked pending/review-required. Explicit Activity object quarantine, bounded
-purge and replay fences now have an [operator CLI](docs/OBJECT_CONTROL.md), but
+purge and replay fences now have an [operator CLI](https://remnexa-site.davletvm.workers.dev/developers), but
 no reconciliation worker or public webhook endpoint is claimed. The inbox is not
-automatically acknowledged by those commands. See [notifications](docs/NOTIFICATIONS.md).
+automatically acknowledged by those commands. See [notifications](https://remnexa-site.davletvm.workers.dev/developers).
 Then implement stage 6: sourced episodes and full-range, ACL-filtered reports.
 Memory remains the root agent's priority alongside separately owned ML/MetaModel/
 World work; UI Engine E05 is queued. The bounded MV3 adapter uses the current
-authenticated host; see [installation and limits](docs/BROWSER_EXTENSION.md). Preserve current
+authenticated host; see [installation and limits](https://remnexa-site.davletvm.workers.dev/developers). Preserve current
 host identity, content and durable receipt boundaries. Missing provider credentials
 must remain explicit, not replaced by a mock support claim. Do not start MCP or
 metamodel integration instead. Full-stream pointer/scroll/dwell and
@@ -93,7 +93,7 @@ replay coverage is not delivered by the current semantic capture profile; retain
 it explicitly in later connector/asset qualification rather than claiming it works.
 
 Stage-4 evidence: [report](../openspec/changes/add-memory-voice-transcripts/CODEX_REPORT.md),
-[voice integration](docs/VOICE.md), and [ASR measurements](research/SPEECH_QUALIFICATION.md).
+[voice integration](https://remnexa-site.davletvm.workers.dev/developers), and [ASR measurements](research/SPEECH_QUALIFICATION.md).
 Criteria commit `9eefdda` precedes backend commits `9c8425f`/`270faaa` and browser
 commit `029f6b6`. Real PostgreSQL, pinned CPU Whisper and Chrome were used. Full
 checks: 63 Python tests, 39 integration tests (subset), 15 browser scenarios,
@@ -102,7 +102,7 @@ small synthetic fixtures. This does not qualify spontaneous speech, MP3, diariza
 production authentication, semantic episode integration, or long-term scale.
 
 Stage-5 S08-B evidence: [report](../openspec/changes/add-memory-source-connectors/S08B_REPORT.md)
-and [object-control runbook](docs/OBJECT_CONTROL.md). Criteria commit `bb78b28`
+and [object-control runbook](https://remnexa-site.davletvm.workers.dev/developers). Criteria commit `bb78b28`
 precedes implementation. Full regression: 122 passed, no skips, one existing
 TestClient deprecation; strict mypy 149 files, Ruff and wheel/sdist passed.
 New checks cover scoped quarantine, terminal erasure, current authority,
@@ -112,7 +112,7 @@ processes; synthetic event fixtures, no external provider mutation or new browse
 qualification. Migration 2 requires stopping/draining old Activity services.
 
 Stage-3 evidence: [report](../openspec/changes/add-memory-content-originals/CODEX_REPORT.md)
-and [originals/messages guide](docs/CONTENT_ORIGINALS.md). Commit `7502b44`;
+and [originals/messages guide](https://remnexa-site.davletvm.workers.dev/developers). Commit `7502b44`;
 52 Python tests, 11 browser scenarios, Ruff and strict mypy passed. The reference
 workspace exposes Messages with real PostgreSQL persistence and immutable revisions.
 Message submission is online with explicit retry, not a durable offline queue.
@@ -120,7 +120,7 @@ Large-file upload/download is available through the authenticated API and CLI.
 Semantic search over these new originals remains stage 6.
 
 Stage-2 evidence: [report](../openspec/changes/add-memory-client-capture/CODEX_REPORT.md)
-and [Web/CLI guide](docs/WEB_CAPTURE.md). Reference app: loopback HTTP on configured
+and [Web/CLI guide](https://remnexa-site.davletvm.workers.dev/developers). Reference app: loopback HTTP on configured
 port 8822. Synthetic identities/tasks; real database commits, receipt protocol,
 per-person timeline, persistent bounded browser queue and server outbox. Source
 SDK is not published to a registry. Production host authentication remains an
@@ -128,7 +128,7 @@ integration requirement. 44 Python tests and 9 Chrome browser scenarios passed.
 SDK: 13,455 bytes / gzip 4,373 bytes; measured bounded capture documented in guide.
 
 Stage-1 evidence: [report](../openspec/changes/add-memory-activity-ledger/CODEX_REPORT.md)
-and [client integration](docs/ACTIVITY_INTEGRATION.md). Checks: 41 tests; 28 live
+and [client integration](https://remnexa-site.davletvm.workers.dev/developers). Checks: 41 tests; 28 live
 integration tests; strict mypy 72 files; Ruff. Real loopback HTTP plus operator
 CLI worker verified accepted/duplicate/process/restart/erase/rejected replay.
 One upstream TestClient/httpx deprecation warning remains.

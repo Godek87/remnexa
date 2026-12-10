@@ -7,13 +7,13 @@ Date: 2026-12-02. Local PostgreSQL (localhost:5432), Python 3.14, no model calls
 - `ClaimQuery.min_score` (optional, 0–1), `ClaimAnswer.dropped_by_threshold`,
   outcome `below_threshold` — `domain/claim_search.py` (`assemble`).
 - REST `POST /v1/namespaces/{ns}/content/claims/search` accepts `min_score`
-  (the body is `ClaimQuery`); `docs/openapi.json` regenerated (additive only).
+  (the body is `ClaimQuery`); `api/openapi.json` regenerated (additive only).
 - Python `claims.search(min_score=)`, TypeScript `claims.search({minScore})`,
   MCP `memory_claims(min_score=)`. All send the field only when set.
 - `evaluation/relevance_floor.py`: floor table (library + CLI over a configured
   namespace: `python -m brain_memory.evaluation.relevance_floor --directory D
   --output out.json`).
-- `docs/AGENT_SKILL.md`: "When not to call memory", the `below_threshold` rule
+- `AGENT_SKILL.md` (developer docs): "When not to call memory", the `below_threshold` rule
   and what the floor can and cannot do. API_REFERENCE, MCP.md, llms.txt updated.
 
 ## Acceptance criteria → tests

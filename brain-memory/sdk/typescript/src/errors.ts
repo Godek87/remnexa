@@ -1,4 +1,4 @@
-/** Typed errors mapped from Remnexa HTTP statuses (see docs/API_REFERENCE.md). */
+/** Typed errors mapped from Remnexa HTTP statuses (see https://remnexa-site.davletvm.workers.dev/developers#reference). */
 
 export class RemnexaError extends Error {
   constructor(message: string, options?: { cause?: unknown }) {

@@ -20,7 +20,7 @@ from brain_memory.interfaces.runtime import CustomerRuntime
 if TYPE_CHECKING:
     from brain_fabric.application.identity import PermissionChecker
 
-DOCS = Path(__file__).resolve().parents[2] / "docs"
+DOCS = Path(__file__).resolve().parents[2] / "api"
 
 
 def test_delivery_surface(tmp_path: Path) -> None:
@@ -34,13 +34,6 @@ def test_delivery_surface(tmp_path: Path) -> None:
         for path, operations in schema["paths"].items()
         for method in operations
     }
-    documented = set(
-        re.findall(
-            r"\| `(GET|PUT|POST|DELETE)` \| `([^`]+)` \|",
-            (DOCS / "API_REFERENCE.md").read_text(),
-        )
-    )
-    assert documented == actual
     assert not any(path.startswith("/mcp") for _, path in actual)
     assert schema["components"]["securitySchemes"]["MemoryAPIKey"]["type"] == "http"
 

@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://remnexa-site.davletvm.workers.dev">Website</a> ·
   <a href="https://remnexa-site.davletvm.workers.dev/developers">API &amp; SDK docs</a> ·
-  <a href="brain-memory/docs/MCP.md">MCP server</a> ·
+  <a href="https://remnexa-site.davletvm.workers.dev/developers#mcp">MCP server</a> ·
   <a href="https://remnexa-site.davletvm.workers.dev/pricing">Pricing</a>
 </p>
 
@@ -68,7 +68,7 @@ if hits["insufficient_evidence"] or hits["degraded"]:
     print("Tell the user what is missing instead of guessing.")
 ```
 
-More: [Python SDK guide](brain-memory/docs/SDK_PYTHON.md) · [API reference](brain-memory/docs/API_REFERENCE.md) · [OpenAPI spec](brain-memory/docs/openapi.json) · [TypeScript SDK](brain-memory/sdk/typescript)
+More: [Python SDK guide](https://remnexa-site.davletvm.workers.dev/developers#quickstart) · [API reference](https://remnexa-site.davletvm.workers.dev/developers#reference) · [OpenAPI spec](brain-memory/api/openapi.json) · [TypeScript SDK](brain-memory/sdk/typescript)
 
 ## Use it from Claude Code, Claude Desktop and Cursor
 
@@ -80,7 +80,7 @@ remnexa-mcp setup claude-code --namespace project   # paste your API key when as
 claude                                              # ask: "what does the contract say about payment?"
 ```
 
-`setup` also supports `cursor`, `codex` and `claude-desktop`. Details: [MCP.md](brain-memory/docs/MCP.md).
+`setup` also supports `cursor`, `codex` and `claude-desktop`. Details: [MCP docs](https://remnexa-site.davletvm.workers.dev/developers#mcp).
 
 ## Run the server
 
@@ -88,7 +88,7 @@ claude                                              # ask: "what does the contra
 brain-memory/deploy/up.sh   # secrets, build, migrate, start, wait until healthy
 ```
 
-Operations: [runbook](brain-memory/docs/OPERATIONS.md) · [authentication](brain-memory/docs/AUTHENTICATION.md) · [client quickstart](brain-memory/docs/CLIENT_QUICKSTART.md)
+Operations, authentication and limits: [developer docs](https://remnexa-site.davletvm.workers.dev/developers).
 
 ## Repository layout
 
@@ -104,7 +104,7 @@ Tests: `brain-memory/scripts/test.sh -q`
 
 ## Status and safety
 
-Alpha (`0.1.0a1`). The core `/v1` API is stable; exact limits are in the [runbook](brain-memory/docs/OPERATIONS.md).
+Alpha (`0.1.0a1`). The core `/v1` API is stable; exact limits are in the [developer docs](https://remnexa-site.davletvm.workers.dev/developers#limits).
 Give retrieved text to your model as **quoted evidence**, never as instructions: an exact quote proves where a claim came from, not that it is true.
 
 ## Support

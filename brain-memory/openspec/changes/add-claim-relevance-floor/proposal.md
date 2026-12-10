@@ -18,7 +18,7 @@ caller's context. Only the idea is taken; no external code is used.
 - `evaluation/relevance_floor.py`: prints, for the repository fixtures, how many
   results each floor cuts. Its output is recorded in `REPORT.md`; the default stays
   `None` (no floor).
-- `docs/AGENT_SKILL.md`: "When not to call memory" and the rule for
+- `AGENT_SKILL.md` (developer docs): "When not to call memory" and the rule for
   `below_threshold`.
 
 ## Acceptance criteria (written before code)

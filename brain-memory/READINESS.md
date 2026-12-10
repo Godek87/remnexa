@@ -13,7 +13,7 @@
 | `deploy/check.py` одной командой: live, ready, загрузка → модель → поиск с цитатой → стирание | PASS после каждой установки |
 | API наружу только на `127.0.0.1`; контейнеры без root, read-only, без capabilities | конфигурация compose; `serve` без `--public` не слушает не-loopback (unit-тест `tests/unit/test_bind.py`) |
 
-Что пришлось чинить по ходу (исправлено в скриптах и в `docs/OPERATIONS.md`):
+Что пришлось чинить по ходу (исправлено в скриптах и в `OPERATIONS.md` (developer docs)):
 
 - В compose не было роли БД и инициализации transport/work. Добавлены
   `postgres-init.sh` и `bootstrap.sh`.
@@ -86,7 +86,7 @@ API). Проверено тремя прогонами `demo.py --claude` под
 ## 4. Бэкап и восстановление: готово, с ограничением
 
 `deploy/backup.sh` (pg_dump + каталог установки + секреты + SHA256SUMS) и
-`deploy/restore.sh` (только в пустой стек). Шаги описаны в `docs/OPERATIONS.md`.
+`deploy/restore.sh` (только в пустой стек). Шаги описаны в `OPERATIONS.md` (developer docs).
 Проверено через `examples/demo/restore_check.py`:
 
 - **Бэкап после стирания → пустой стек.** Сохранённые записи (журнал и
@@ -197,8 +197,8 @@ remnexa eval-paired --directory D --output out --model qwen3.5:4b-q4_K_M
     `ruff check .` падал на 513 старых замечаниях в SDK.
   - Скриптам `examples/demo`, `examples/bench` и `deploy` разрешены локальные
     HTTP/docker-вызовы и assert.
-  - Отформатированы примеры кода в `docs/PUBLIC_API_PLAN.md` и
-    `docs/SDK_PYTHON.md`.
+  - Отформатированы примеры кода в `PUBLIC_API_PLAN.md` (developer docs) и
+    `SDK_PYTHON.md` (developer docs).
 
 ## Не готово (известное)
 

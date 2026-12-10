@@ -83,4 +83,4 @@ REMNEXA_LIVE_KEY_FILE=~/remnexa-local/secrets/application.token \
 REMNEXA_LIVE_EXTRACT=1 npm run test:live
 ```
 
-Full guide with Python, TypeScript and cURL side by side: `developers.html` on the Remnexa site. Python-specific guide: `docs/SDK_PYTHON.md`.
+Full guide with Python, TypeScript and cURL side by side: `developers.html` on the Remnexa site. Python-specific guide: `SDK_PYTHON.md` (developer docs).

@@ -1,12 +1,12 @@
 # Remnexa Python SDK
 
 Sourced, versioned, time-aware memory for AI applications and agents.
-Wraps the Remnexa REST `/v1` API (`docs/openapi.json`, stable core).
+Wraps the Remnexa REST `/v1` API (`api/openapi.json`, stable core).
 
 > Status: `0.1.0a1`, pre-release, on [PyPI](https://pypi.org/project/remnexa/). The API key is issued
 > by your Remnexa operator; keep it on your backend, never in a browser bundle.
 
-**Full developer guide:** [docs/SDK_PYTHON.md](../../docs/SDK_PYTHON.md). It covers
+**Full developer guide:** [developer docs](https://remnexa-site.davletvm.workers.dev/developers). It covers
 concepts, time travel, reading results, errors, retries, LLM usage, testing and the full reference.
 
 ## Install
@@ -128,13 +128,13 @@ are never retried automatically.
 ## Limits (server)
 
 Source text ≤ 20,000 chars per revision · body ≤ 128 KiB · search `max_items` 1–50 ·
-default 120 requests/key/minute · see `docs/API_REFERENCE.md`.
+default 120 requests/key/minute · see `API_REFERENCE.md` (developer docs).
 
 ## MCP server
 
 `pip install "remnexa[mcp]"` (Python 3.10+) adds `remnexa-mcp`, a stdio MCP server
 for Claude Code, Claude Desktop and Cursor. Read-only by default. Setup:
-[docs/MCP.md](../../docs/MCP.md).
+[MCP docs](https://remnexa-site.davletvm.workers.dev/developers).
 
 ## Safety
 

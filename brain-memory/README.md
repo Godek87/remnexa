@@ -2,11 +2,8 @@
 
 The memory engine, REST server and `remnexa` CLI behind Remnexa.
 
-- Start with the [customer integration documentation](docs/README.md).
-- Installation and operations: [runbook](docs/OPERATIONS.md).
-- Content API and CLI (versioned messages, resumable uploads, Unicode originals, exact quotes): [CONTENT_ORIGINALS.md](docs/CONTENT_ORIGINALS.md).
-- React dashboard, TypeScript capture SDK and transactional outbox: [WEB_CAPTURE.md](docs/WEB_CAPTURE.md).
-- Recording/upload, local ASR, transcript revisions and segment search: [VOICE.md](docs/VOICE.md).
+- Documentation (API, SDKs, MCP, operations): [developer docs](https://remnexa-site.davletvm.workers.dev/developers).
+- OpenAPI spec and request examples: [`api/`](api).
 - Source-kit findings: [SOURCE_KIT_ANALYSIS.md](research/SOURCE_KIT_ANALYSIS.md); provenance: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Features: source revisions, queued local-model extraction, quoted temporal retrieval,
